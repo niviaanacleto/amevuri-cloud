@@ -1,51 +1,24 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0f3b2f" />
-    <meta name="robots" content="noindex,nofollow" />
-    <link
-      rel="icon"
-      href="/assets/favicon-amevuri-exact.png"
-      type="image/png"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0f3b2f">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="/assets/favicon-amevuri-exact.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
     <title>Checkout | AMEVURI</title>
-  </head>
+  <link rel="stylesheet" href="/vitrine.css"></head>
   <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header" id="topo">
-      <a class="brand" href="/index.html" aria-label="AMEVURI, início"
-        ><img
-          class="brand-mark"
-          src="/assets/brand-symbol-320.webp"
-          alt=""
-          width="40"
-          height="37"
-          decoding="async"
-        /><span>AMEVURI</span></a
-      ><button
-        class="menu-btn"
-        aria-expanded="false"
-        aria-controls="menu"
-        aria-label="Abrir menu"
-      >
+      <a class="brand" href="/" aria-label="AMEVURI, início"><img src="/assets/colecoes/a3b9f287a37fbfdc.png" class="novo-logo" alt="AMEVURI" width="146" height="73"></a><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
         <span></span><span></span>
       </button>
-      <nav id="menu" class="nav" aria-label="Navegação principal">
-        <a href="/colecao">Criações</a
-        ><a href="/encontre-seu-aroma">Encontre seu aroma</a
-        ><a href="/sobre">A AMEVURI</a><a href="/journal">Journal</a><a href="/prive">Privé</a
-        ><a href="/acompanhar-pedido">Acompanhar pedido</a
-        ><a class="nav-cta" href="/colecao">Continuar escolhendo</a>
-      </nav>
+      <nav id="menu" class="nav" aria-label="Navegação principal"><a href="/colecao">Produtos</a><a href="/#aromas">Coleções</a><a href="/encontre-seu-aroma">Encontre seu aroma</a><a href="/sobre">A AMEVURI</a><a href="/journal">Journal</a><a href="/prive">Privé</a><a href="/acompanhar-pedido">Acompanhar pedido</a></nav>
     </header>
     <div class="page-nav" aria-label="Navegação da página">
       <a class="page-back" href="/colecao" data-smart-back>
@@ -55,7 +28,7 @@
     <main id="conteudo" data-checkout>
       <section class="checkout-hero section-pad">
         <p class="eyebrow">Checkout AMEVURI</p>
-        <h1>Seu ritual,<br /><em>a caminho de casa.</em></h1>
+        <h1>Seu ritual,<br><em>a caminho de casa.</em></h1>
         <p class="lead">
           Revise sua escolha, informe o destino e siga para o pagamento. O
           pagamento é realizado no ambiente seguro da SumUp.
@@ -77,87 +50,37 @@
               <h2>Para quem enviamos?</h2>
               <form class="customer-form" data-customer-form>
                 <div class="field full">
-                  <label
-                    >Nome completo<input
-                      name="name"
-                      autocomplete="name"
-                      required
-                  /></label>
+                  <label>Nome completo<input name="name" autocomplete="name" required></label>
                 </div>
                 <div class="field">
-                  <label
-                    >Email<input
-                      type="email"
-                      name="email"
-                      autocomplete="email"
-                      required
-                  /></label>
+                  <label>Email<input type="email" name="email" autocomplete="email" required></label>
                 </div>
                 <div class="field">
-                  <label
-                    >Telefone<input
-                      name="phone"
-                      inputmode="tel"
-                      autocomplete="tel"
-                      required
-                  /></label>
+                  <label>Telefone<input name="phone" inputmode="tel" autocomplete="tel" required></label>
                 </div>
                 <div class="field">
-                  <label
-                    >CPF<input
-                      name="cpf"
-                      inputmode="numeric"
-                      maxlength="14"
-                      required
-                  /></label>
+                  <label>CPF<input name="cpf" inputmode="numeric" maxlength="14" required></label>
                 </div>
                 <div class="field">
-                  <label
-                    >CEP<input
-                      name="postalCode"
-                      inputmode="numeric"
-                      maxlength="9"
-                      autocomplete="postal-code"
-                      required
-                  /></label>
+                  <label>CEP<input name="postalCode" inputmode="numeric" maxlength="9" autocomplete="postal-code" required></label>
                 </div>
                 <div class="field full">
-                  <label
-                    >Rua / Avenida<input
-                      name="street"
-                      autocomplete="address-line1"
-                      required
-                  /></label>
+                  <label>Rua / Avenida<input name="street" autocomplete="address-line1" required></label>
                 </div>
                 <div class="field small">
-                  <label>Número<input name="number" required /></label>
+                  <label>Número<input name="number" required></label>
                 </div>
                 <div class="field">
-                  <label
-                    >Complemento<input
-                      name="complement"
-                      autocomplete="address-line2"
-                  /></label>
+                  <label>Complemento<input name="complement" autocomplete="address-line2"></label>
                 </div>
                 <div class="field">
-                  <label>Bairro<input name="neighborhood" required /></label>
+                  <label>Bairro<input name="neighborhood" required></label>
                 </div>
                 <div class="field">
-                  <label
-                    >Cidade<input
-                      name="city"
-                      autocomplete="address-level2"
-                      required
-                  /></label>
+                  <label>Cidade<input name="city" autocomplete="address-level2" required></label>
                 </div>
                 <div class="field small">
-                  <label
-                    >UF<input
-                      name="state"
-                      maxlength="2"
-                      autocomplete="address-level1"
-                      required
-                  /></label>
+                  <label>UF<input name="state" maxlength="2" autocomplete="address-level1" required></label>
                 </div>
                 <div class="checkout-address-review" data-address-review hidden>
                   <p class="checkout-address-review-heading">Confirme o endereço</p>
@@ -184,12 +107,7 @@
               <button class="btn btn-ghost" type="button" data-shipping-calc>
                 Calcular frete
               </button>
-              <p
-                class="shipping-status notice"
-                data-shipping-status
-                role="status"
-                aria-live="polite"
-              >
+              <p class="shipping-status notice" data-shipping-status role="status" aria-live="polite">
                 Informe o CEP para consultar o frete em tempo real.
               </p>
               <div class="shipping-quotes" data-shipping-quotes></div>
@@ -221,12 +139,11 @@
         <aside class="order-summary">
           <p class="eyebrow">Sua sacola</p>
           <div data-checkout-items></div>
-          <div class="summary-line">
+          <div class="desconto-refil" data-pair-saving hidden></div><div class="summary-line">
             <span>Subtotal</span><strong data-checkout-subtotal>R$ 0,00</strong>
           </div>
           <div class="summary-line">
-            <span>Frete</span
-            ><strong data-checkout-shipping>A consultar</strong>
+            <span>Frete</span><strong data-checkout-shipping>A consultar</strong>
           </div>
           <div class="prive-checkout-credit" data-prive-checkout hidden>
             <label for="prive-credit">Crédito AMEVURI Privé</label>
@@ -248,29 +165,11 @@
     </main>
     <footer class="footer section-pad">
       <div class="footer-brand">
-        <img
-          src="/assets/amevuri-logo.webp"
-          alt="AMEVURI"
-          width="180"
-          height="180"
-          loading="lazy"
-          decoding="async"
-        />
+        <img src="/assets/colecoes/a3b9f287a37fbfdc.png" alt="AMEVURI" width="180" height="180" loading="lazy" decoding="async" class="novo-logo">
         <p>Perfume, matéria e memória.</p>
       </div>
       <div class="footer-links"><a href="/trocas-e-devolucoes">Trocas e devoluções</a>
-        <a href="/colecao">Criações</a
-        ><a href="/encontre-seu-aroma">Encontre seu aroma</a
-        ><a href="/journal">Journal</a><a href="/prive">AMEVURI Privé</a
-        ><a href="/acompanhar-pedido">Acompanhar pedido</a
-        ><a
-          href="https://www.instagram.com/amevuri/"
-          target="_blank"
-          rel="noopener"
-          >Instagram @amevuri</a
-        ><a href="https://wa.me/5521971133616" target="_blank" rel="noopener"
-          >WhatsApp · (21) 97113 3616</a
-        ><a href="/politica-privacidade">Privacidade</a>
+        <a href="/colecao">Criações</a><a href="/encontre-seu-aroma">Encontre seu aroma</a><a href="/journal">Journal</a><a href="/prive">AMEVURI Privé</a><a href="/acompanhar-pedido">Acompanhar pedido</a><a href="https://www.instagram.com/amevuri/" rel="noopener noreferrer" target="_blank">Instagram @amevuri</a><a href="https://wa.me/5521971133616" rel="noopener noreferrer" target="_blank">WhatsApp · (21) 97113 3616</a><a href="/politica-privacidade">Privacidade</a>
       </div>
       <div class="footer-meta">
         <span>© 2026 AMEVURI</span><span>Perfumaria para o lar · Brasil</span>
@@ -278,5 +177,5 @@
     </footer>
     <script src="/script.js"></script>
     <script src="/commerce.js"></script>
-  </body>
+  <script src="/vitrine.js"></script></body>
 </html>

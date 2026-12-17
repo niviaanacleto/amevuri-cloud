@@ -25,8 +25,13 @@ for (const c of collections) {
   for(const route of [c.route,'produto-'+c.id]) {
     const text=fs.readFileSync(new URL(route+'.html',pub),'utf8');
     assert.equal((text.match(/<h1>/g)||[]).length,1);
-    assert(text.includes('/collections.css'));
-    assert(text.includes('/collections.js'));
+    if (route.startsWith('produto-')) {
+      assert(text.includes('/collections.css'));
+      assert(text.includes('/collections.js'));
+    } else {
+      assert(text.includes('/vitrine.css') && text.includes('/vitrine.js'));
+      assert(text.includes('id="refil-home"') && text.includes('id="refil-difusor"'));
+    }
     assert(text.includes(`https://amevuri.com.br/${route}`));
     assert(!text.includes('80.781'));
     if(route.startsWith('produto-')){
@@ -45,7 +50,7 @@ console.log(`PASS: quatro páginas, ${photos} imagens de formatos, preços cadas
 import { harness, payload } from './harness.mjs';
 const commerceText=fs.readFileSync(new URL('commerce.js',pub),'utf8');
 const frontend=vm.runInNewContext('('+commerceText.split('const PRODUCTS = ')[1].split(/;\r?\n/)[0]+')');
-assert.equal(Object.keys(CATALOG).length,12);
+assert.equal(Object.keys(CATALOG).length,41);
 for(const c of collections)for(const p of c.products){
  assert(p.sku,`${c.id}/${p.key} missing SKU`);
  const registered=CATALOG[p.sku];

@@ -51,9 +51,9 @@ test("Compra paga credita pontos Privé uma única vez e exclui o frete", async 
     h.api("/api/verify-checkout?orderId=" + data.orderId),
   ]);
   const member = h.memory.get(`prive-member:${customer.email.toLowerCase()}`);
-  assert.equal(member.pointsBalance, 179);
-  assert.equal(member.lifetimePoints, 179);
-  assert.equal(h.memory.get(`prive-ledger:${data.orderId}`).eligibleValue, 179.97);
+  assert.equal(member.pointsBalance, 220);
+  assert.equal(member.lifetimePoints, 220);
+  assert.equal(h.memory.get(`prive-ledger:${data.orderId}`).eligibleValue, 220);
 });
 const priveSecret = "test-secret-with-at-least-thirty-two-characters";
 const priveHash = (value) => createHash("sha256").update(`${priveSecret}:${value}`).digest("hex");
@@ -83,13 +83,13 @@ test("Resgate converte pontos, aplica crédito no checkout e devolve ao expirar"
   await h.api(`/api/verify-checkout?orderId=${first.data.orderId}`);
   const cookie = await loginPrive(h, customer.email);
   const redeemed = await h.api("/api/prive/redeem", { points: 100 }, { cookie });
-  assert.equal(redeemed.data.account.member.pointsBalance, 79);
+  assert.equal(redeemed.data.account.member.pointsBalance, 120);
   assert.equal(redeemed.data.account.member.creditBalance, 5);
   const p = payload(); p.requestId = crypto.randomUUID(); p.priveCredit = 5;
   const checkout = await h.api("/api/create-checkout", p, { cookie });
   assert.equal(checkout.status, 200);
   assert.equal(checkout.data.priveCredit, 5);
-  assert.equal(checkout.data.total, 187.47);
+  assert.equal(checkout.data.total, 227.50);
   assert.equal((await h.store.getPriveMember(customer.email)).creditBalance, 0);
   h.state.checkouts.get(checkout.data.checkoutId).status = "EXPIRED";
   await h.api(`/api/verify-checkout?orderId=${checkout.data.orderId}`);
@@ -134,7 +134,7 @@ test("Pontos vencem em doze meses e a expiração entra no histórico", async ()
   h.memory.set(`prive-ledger:${paid.data.orderId}`, indexed[1]);
   const account = await h.store.priveAccount(member.id);
   assert.equal(account.member.pointsBalance, 0);
-  assert(account.history.some((entry) => entry.type === "expiry" && entry.points === -179));
+  assert(account.history.some((entry) => entry.type === "expiry" && entry.points === -220));
 });
 test("Admin ajusta saldo com histórico e titular pode encerrar a conta", async () => {
   const h = await harness(), email = "ajuste@example.com";
@@ -156,11 +156,11 @@ test("Pesos oficiais e identificadores compatíveis", async () => {
     r.data.products
       .filter((p) => p.format === "Vela aromática")
       .map((p) => p.size),
-    ["100g", "100g", "130g", "130g"],
+    Array(4).fill(["100 g", "130 g"]).flat(),
   );
   assert.deepEqual(
     r.data.products.filter((p) => p.format === "Wax Melts").map((p) => p.size),
-    ["80g", "80g"],
+    Array(4).fill("80 g"),
   );
 });
 test("Frete envia seguro unitário e não revela origem", async () => {
@@ -172,7 +172,7 @@ test("Frete envia seguro unitário e não revela origem", async () => {
   assert.equal(r.status, 200);
   assert.equal(r.data.origin, undefined);
   const call = h.state.calls.find((c) => c.url.endsWith("/calculate"));
-  assert.equal(call.body.products[0].insurance_value, 69.99);
+  assert.equal(call.body.products[0].insurance_value, 80);
   assert.equal(call.body.products[0].quantity, 2);
   assert.equal(call.body.from.postal_code, "24358080");
 });
@@ -282,7 +282,7 @@ test("Checkout usa preços do catálogo e reserva uma vez", async () => {
   assert.equal(a.status, 200);
   assert.equal(b.status, 200);
   assert.equal(a.data.orderId, b.data.orderId);
-  assert.equal(a.data.total, 192.47);
+  assert.equal(a.data.total, 232.50);
   assert.equal(h.state.checkouts.size, 1);
   assert.equal((await h.store.getInventory())[cart[0].id], 8);
 });
@@ -582,13 +582,13 @@ test("Transação pendente mantém reserva mesmo após vencimento da sessão", a
   assert.equal((await h.store.getOrder(data.orderId)).status, "reserved");
   assert.equal((await h.store.getInventory())[cart[0].id], 8);
 });
-test("Miniaturas têm preço de 8,99 e conteúdo de 20g no servidor", async () => {
+test("Miniaturas têm preço de 10,00 e conteúdo de 20g no servidor", async () => {
   const { CATALOG, validateItems } = await import("../src/lib/catalog.js");
   const items = ["mini-cumaru-20", "mini-sakura-20"].map(id => ({id, quantity: 1}));
-  assert.equal(validateItems(items).subtotal, 17.98);
+  assert.equal(validateItems(items).subtotal, 20);
   for (const item of items) {
-    assert.equal(CATALOG[item.id].size, "20g");
-    assert.equal(CATALOG[item.id].price, 8.99);
+    assert.equal(CATALOG[item.id].size, "20 g");
+    assert.equal(CATALOG[item.id].price, 10);
   }
 });
 test("Novos SKUs entram no estoque sem repor produtos esgotados", async () => {
@@ -615,12 +615,12 @@ test("Miniaturas calculam frete com peso bruto e reservam estoque no checkout", 
     assert.equal(product.width, 6);
     assert.equal(product.height, 2);
     assert.equal(product.length, 6);
-    assert.equal(product.insurance_value, 8.99);
+    assert.equal(product.insurance_value, 10);
   }
   const checkout = await h.api("/api/create-checkout", {...payload(), items});
   assert.equal(checkout.status, 200);
   const order = await h.store.getOrder(checkout.data.orderId);
-  assert.equal(order.subtotal, 17.98);
+  assert.equal(order.subtotal, 20);
   assert.equal((await h.store.getInventory())["mini-cumaru-20"], 9);
   assert.equal((await h.store.getInventory())["mini-sakura-20"], 9);
 });

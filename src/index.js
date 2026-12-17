@@ -871,6 +871,7 @@ async function routeApi(req, env, ctx, path) {
           ({ shipping, initialStock, ...item }) => item,
         ),
         subtotal,
+        ...(validated.discount ? { bundleDiscount: validated.discount } : {}),
         shipping: authoritative,
         total,
         stockReleased: false,

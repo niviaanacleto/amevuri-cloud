@@ -3,6 +3,25 @@ import { CATALOG } from "./lib/catalog.js";
 import { refreshTokens, saveTokens } from "./providers/melhor-envio.js";
 const seedInventory = () =>
   Object.fromEntries(Object.values(CATALOG).map((p) => [p.id, p.initialStock]));
+// Aplica a reposição uma única vez, na mesma transação que lê ou altera o saldo.
+// Os dois potes de 100 g passaram de 4 para 10. Preserva as vendas entre a
+// conferência do estoque e a implantação e não repõe produtos já descontados.
+async function inventoryForUpdate(t) {
+  const saved = await t.get("inventory");
+  const stock = { ...seedInventory(), ...saved };
+  const key = "migration:colecao-4-aromas-v1";
+  if (!(await t.get(key))) {
+    for (const id of ["vela-cumaru-100", "vela-sakura-100"]) {
+      if (Number.isInteger(saved?.[id]) && saved[id] >= 0 && saved[id] <= 4)
+        stock[id] = saved[id] + 6;
+    }
+    await t.put("inventory", stock);
+    await t.put(key, true);
+  } else if (!saved || Object.keys(CATALOG).some(id => !Object.hasOwn(saved, id))) {
+    await t.put("inventory", stock);
+  }
+  return stock;
+}
 const now = () => new Date().toISOString();
 const twelveMonthsFromNow = () => {
   const d = new Date();
@@ -17,14 +36,7 @@ export class AmevuriStore extends DurableObject {
     this.refreshPromise = null;
   }
   async getInventory() {
-    return this.ctx.storage.transaction(async (t) => {
-      let stock = await t.get("inventory");
-      if (!stock || Object.keys(CATALOG).some((id) => !Object.hasOwn(stock, id))) {
-        stock = { ...seedInventory(), ...(stock || {}) };
-        await t.put("inventory", stock);
-      }
-      return stock;
-    });
+    return this.ctx.storage.transaction(inventoryForUpdate);
   }
   // Stock and order commit together, including deduplication.
   async reserveOrder(order, prive = null) {
@@ -40,7 +52,7 @@ export class AmevuriStore extends DurableObject {
         }
         return { created: false, order: old };
       }
-      const stock = { ...seedInventory(), ...((await t.get("inventory")) || {}) };
+      const stock = await inventoryForUpdate(t);
       for (const i of order.items) {
         if (Number(stock[i.id] || 0) < i.quantity) {
           const e = new Error(
@@ -381,7 +393,7 @@ export class AmevuriStore extends DurableObject {
         o = await t.get(key);
       if (!o) return null;
       if (o.status === "paid") return o;
-      const stock = { ...seedInventory(), ...((await t.get("inventory")) || {}) };
+      const stock = await inventoryForUpdate(t);
       if (status === "paid") {
         if (o.stockReleased) {
           for (const i of o.items)

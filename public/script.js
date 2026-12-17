@@ -215,7 +215,7 @@ document.querySelectorAll("img").forEach((img) => {
   ].map(([id,name]) => ({
     id,
     name,
-    image: `/assets/aromas/novos/${id}.webp`,
+    image: `assets/aromas/novos/${id}.webp`,
   }));
 
   const storageKey = "amevuri-home-aromas-last-v1";

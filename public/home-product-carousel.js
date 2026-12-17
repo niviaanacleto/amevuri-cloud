@@ -4,30 +4,8 @@
   const collections = window.AMEVURI_COLLECTIONS;
   if (!root || !Array.isArray(collections)) return;
 
-  const products = collections.flatMap(collection =>
-    (collection.products || []).map(product => ({
-      ...product,
-      fragrance: collection.name,
-      family: collection.family,
-      href: '/' + ({vela:'vela-aromatica',home:'home-parfum',wax:'wax-melts',mini:'miniatura-vela',difusor:'difusor-varetas'}[product.key]) + '-' + ({cumaru:'cumaru-sandalo',sakura:'sakura-musk'}[collection.id])
-    }))
-  );
-  // The 100 g jars are separate SKUs from the five standard collection formats.
-  for (const collection of collections) {
-    const sku = `vela-${collection.id}-100`;
-    const registered = window.AMEVURI_CART?.PRODUCTS?.[sku];
-    if (!registered) continue;
-    products.push({
-      ...registered,
-      sku,
-      name: registered.name,
-      size: '100 g · Tampa e caixa premium',
-      fragrance: collection.name,
-      family: collection.family,
-      image: `/assets/vela-100g/${collection.id}-catalogo.jpg`,
-      href: `/vela-aromatica-100g-${collection.route}`
-    });
-  }
+
+  const products = window.produtosLocais.filter(p=>p.price!=null&&p.img).sort((a,b)=>[6,1,2,3,4,5].indexOf(a.number)-[6,1,2,3,4,5].indexOf(b.number)||['PAUSA','FLOR','LUZ','RAIZ'].indexOf(a.tag)-['PAUSA','FLOR','LUZ','RAIZ'].indexOf(b.tag)).map(p=>({...p,size:p.number===3?"250 mL · PET":p.size,image:p.img,name:p.title,fragrance:p.aroma}));
   if (!products.length) return;
 
   const picture = root.querySelector('[data-carousel-photo]');
@@ -61,6 +39,9 @@
     buy.dataset.sku = item.sku || '';
     buy.disabled = !registered;
     buy.hidden = !registered;
+    window.AMEVURI_CART.showIncluded(root, item.sku);
+    root.querySelector('[data-stock-sku]').dataset.stockSku = item.sku;
+    window.AMEVURI_CART.updateStock();
     current.textContent = String(index + 1).padStart(2, '0');
     total.textContent = String(products.length).padStart(2, '0');
   }

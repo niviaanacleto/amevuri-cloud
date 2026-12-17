@@ -7,56 +7,47 @@
       currency: "BRL",
     }).format(Number(n) || 0);
   const PRODUCTS = {
-"vela-cumaru-100": {"id": "vela-cumaru-100", "name": "Vela Aromática em Pote Patê", "fragrance": "Cumaru & Sândalo", "size": "100g", "price": 40.00},
-"vela-sakura-100": {"id": "vela-sakura-100", "name": "Vela Aromática em Pote Patê", "fragrance": "Árvore de Sakura & Musk", "size": "100g", "price": 40.00},
-"difusor-cumaru-100": {"id": "difusor-cumaru-100", "name": "Difusor de Varetas", "fragrance": "Cumaru & Sândalo", "size": "100 ml", "price": 60.00},
-"difusor-sakura-100": {"id": "difusor-sakura-100", "name": "Difusor de Varetas", "fragrance": "Árvore de Sakura & Musk", "size": "100 ml", "price": 60.00},
-
-"mini-cumaru-20": {"id": "mini-cumaru-20", "name": "Miniatura de vela aromática", "size": "20g", "fragrance": "Cumaru & Sândalo", "price": 8.99},
-"mini-sakura-20": {"id": "mini-sakura-20", "name": "Miniatura de vela aromática", "size": "20g", "fragrance": "Árvore de Sakura & Musk", "price": 8.99},
-
-    "vela-cumaru-120": {
-      id: "vela-cumaru-120",
-      name: "Vela Aromática",
-      size: "130g",
-      fragrance: "Cumaru & Sândalo",
-      price: 69.99,
-    },
-    "vela-sakura-120": {
-      id: "vela-sakura-120",
-      name: "Vela Aromática",
-      size: "130g",
-      fragrance: "Árvore de Sakura & Musk",
-      price: 69.99,
-    },
-    "home-cumaru-250": {
-      id: "home-cumaru-250",
-      name: "Home Parfum Raiz",
-      size: "250ml",
-      fragrance: "Cumaru & Sândalo",
-      price: 50.00,
-    },
-    "home-sakura-250": {
-      id: "home-sakura-250",
-      name: "Home Parfum Flor",
-      size: "250ml",
-      fragrance: "Árvore de Sakura & Musk",
-      price: 50.00,
-    },
-    "wax-cumaru-60": {
-      id: "wax-cumaru-60",
-      name: "Wax Melts",
-      size: "80g",
-      fragrance: "Cumaru & Sândalo",
-      price: 39.99,
-    },
-    "wax-sakura-60": {
-      id: "wax-sakura-60",
-      name: "Wax Melts",
-      size: "80g",
-      fragrance: "Árvore de Sakura & Musk",
-      price: 39.99,
-    },
+    "kit-10-varetas-fibra-preta": {"id":"kit-10-varetas-fibra-preta","name":"Kit com 10 varetas de fibra preta","fragrance":"Para difusores","size":"3 mm × 24 cm","price":15},
+    "vela-sakura-100": {"id":"vela-sakura-100","name":"Vela aromática em vidro","fragrance":"Árvore de Sakura & Musk","size":"100 g","price":50},
+    "difusor-sakura-100": {"id":"difusor-sakura-100","name":"Difusor Picolo","fragrance":"Árvore de Sakura & Musk","size":"100 mL","price":80},
+    "difusor-sakura-150": {"id":"difusor-sakura-150","name":"Difusor em vidro Arcos","fragrance":"Árvore de Sakura & Musk","size":"150 mL","price":110},
+    "vela-sakura-120": {"id":"vela-sakura-120","name":"Vela aromática","fragrance":"Árvore de Sakura & Musk","size":"130 g","price":80},
+    "home-sakura-250": {"id":"home-sakura-250","name":"Home Parfum","fragrance":"Árvore de Sakura & Musk","size":"250 mL · PET","price":70},
+    "home-sakura-vidro-250": {"id":"home-sakura-vidro-250","name":"Home Parfum","fragrance":"Árvore de Sakura & Musk","size":"250 mL · Vidro","price":90},
+    "wax-sakura-60": {"id":"wax-sakura-60","name":"Wax Melts","fragrance":"Árvore de Sakura & Musk","size":"80 g","price":60},
+    "mini-sakura-20": {"id":"mini-sakura-20","name":"Miniatura de vela","fragrance":"Árvore de Sakura & Musk","size":"20 g","price":10},
+    "refil-difusor-sakura-100": {"id":"refil-difusor-sakura-100","name":"Refil de difusor","fragrance":"Árvore de Sakura & Musk","size":"100 mL","price":40},
+    "refil-home-sakura-100": {"id":"refil-home-sakura-100","name":"Refil de Home Parfum","fragrance":"Árvore de Sakura & Musk","size":"100 mL","price":40},
+    "vela-luz-100": {"id":"vela-luz-100","name":"Vela aromática em vidro","fragrance":"Limão Siciliano & Hortelã","size":"100 g","price":50},
+    "difusor-luz-100": {"id":"difusor-luz-100","name":"Difusor Picolo","fragrance":"Limão Siciliano & Hortelã","size":"100 mL","price":80},
+    "difusor-luz-150": {"id":"difusor-luz-150","name":"Difusor em vidro Arcos","fragrance":"Limão Siciliano & Hortelã","size":"150 mL","price":110},
+    "vela-luz-120": {"id":"vela-luz-120","name":"Vela aromática","fragrance":"Limão Siciliano & Hortelã","size":"130 g","price":80},
+    "home-luz-250": {"id":"home-luz-250","name":"Home Parfum","fragrance":"Limão Siciliano & Hortelã","size":"250 mL · PET","price":70},
+    "home-luz-vidro-250": {"id":"home-luz-vidro-250","name":"Home Parfum","fragrance":"Limão Siciliano & Hortelã","size":"250 mL · Vidro","price":90},
+    "wax-luz-60": {"id":"wax-luz-60","name":"Wax Melts","fragrance":"Limão Siciliano & Hortelã","size":"80 g","price":60},
+    "mini-luz-20": {"id":"mini-luz-20","name":"Miniatura de vela","fragrance":"Limão Siciliano & Hortelã","size":"20 g","price":10},
+    "refil-difusor-luz-100": {"id":"refil-difusor-luz-100","name":"Refil de difusor","fragrance":"Limão Siciliano & Hortelã","size":"100 mL","price":40},
+    "refil-home-luz-100": {"id":"refil-home-luz-100","name":"Refil de Home Parfum","fragrance":"Limão Siciliano & Hortelã","size":"100 mL","price":40},
+    "vela-pausa-100": {"id":"vela-pausa-100","name":"Vela aromática em vidro","fragrance":"Green Tea","size":"100 g","price":50},
+    "difusor-pausa-100": {"id":"difusor-pausa-100","name":"Difusor Picolo","fragrance":"Green Tea","size":"100 mL","price":80},
+    "difusor-pausa-150": {"id":"difusor-pausa-150","name":"Difusor em vidro Arcos","fragrance":"Green Tea","size":"150 mL","price":110},
+    "vela-pausa-120": {"id":"vela-pausa-120","name":"Vela aromática","fragrance":"Green Tea","size":"130 g","price":80},
+    "home-pausa-250": {"id":"home-pausa-250","name":"Home Parfum","fragrance":"Green Tea","size":"250 mL · PET","price":70},
+    "home-pausa-vidro-250": {"id":"home-pausa-vidro-250","name":"Home Parfum","fragrance":"Green Tea","size":"250 mL · Vidro","price":90},
+    "wax-pausa-60": {"id":"wax-pausa-60","name":"Wax Melts","fragrance":"Green Tea","size":"80 g","price":60},
+    "mini-pausa-20": {"id":"mini-pausa-20","name":"Miniatura de vela","fragrance":"Green Tea","size":"20 g","price":10},
+    "refil-difusor-pausa-100": {"id":"refil-difusor-pausa-100","name":"Refil de difusor","fragrance":"Green Tea","size":"100 mL","price":40},
+    "refil-home-pausa-100": {"id":"refil-home-pausa-100","name":"Refil de Home Parfum","fragrance":"Green Tea","size":"100 mL","price":40},
+    "vela-cumaru-100": {"id":"vela-cumaru-100","name":"Vela aromática em vidro","fragrance":"Cumaru & Sândalo","size":"100 g","price":50},
+    "difusor-cumaru-100": {"id":"difusor-cumaru-100","name":"Difusor Picolo","fragrance":"Cumaru & Sândalo","size":"100 mL","price":80},
+    "difusor-cumaru-150": {"id":"difusor-cumaru-150","name":"Difusor em vidro Arcos","fragrance":"Cumaru & Sândalo","size":"150 mL","price":110},
+    "vela-cumaru-120": {"id":"vela-cumaru-120","name":"Vela aromática","fragrance":"Cumaru & Sândalo","size":"130 g","price":80},
+    "home-cumaru-250": {"id":"home-cumaru-250","name":"Home Parfum","fragrance":"Cumaru & Sândalo","size":"250 mL · PET","price":70},
+    "home-cumaru-vidro-250": {"id":"home-cumaru-vidro-250","name":"Home Parfum","fragrance":"Cumaru & Sândalo","size":"250 mL · Vidro","price":90},
+    "wax-cumaru-60": {"id":"wax-cumaru-60","name":"Wax Melts","fragrance":"Cumaru & Sândalo","size":"80 g","price":60},
+    "mini-cumaru-20": {"id":"mini-cumaru-20","name":"Miniatura de vela","fragrance":"Cumaru & Sândalo","size":"20 g","price":10},
+    "refil-difusor-cumaru-100": {"id":"refil-difusor-cumaru-100","name":"Refil de difusor","fragrance":"Cumaru & Sândalo","size":"100 mL","price":40},
+    "refil-home-cumaru-100": {"id":"refil-home-cumaru-100","name":"Refil de Home Parfum","fragrance":"Cumaru & Sândalo","size":"100 mL","price":40}
   };
   const escapeHtml = (v) =>
     String(v ?? "").replace(
@@ -70,7 +61,8 @@
           "'": "&#39;",
         })[c],
     );
-  let liveStock = {};
+  const liveStock = {};
+  let lastControl=null;
 
   const getCart = () => {
     try {
@@ -84,9 +76,9 @@
           Number.isInteger(i.quantity) &&
           i.quantity > 0
         )
-          grouped[i.id] = Math.min(10, (grouped[i.id] || 0) + i.quantity);
+          grouped[i.id] = Math.min(maxUnits(i.id), (grouped[i.id] || 0) + i.quantity);
       }
-      return Object.entries(grouped).map(([id, quantity]) => ({
+      return Object.entries(grouped).filter(([, quantity]) => quantity > 0).map(([id, quantity]) => ({
         id,
         quantity,
       }));
@@ -99,29 +91,124 @@
     renderCart();
   };
   const cartCount = () => getCart().reduce((a, i) => a + i.quantity, 0);
-  const cartSubtotal = () =>
-    getCart().reduce(
-      (a, i) => a + (PRODUCTS[i.id]?.price || 0) * i.quantity,
-      0,
-    );
 
-  function addItem(id, quantity = 1) {
-    const p = PRODUCTS[id];
-    if (!p) return;
+  const refillIds = new Set(["refil-difusor-sakura-100","refil-difusor-luz-100","refil-difusor-pausa-100","refil-difusor-cumaru-100"]);
+  const kitId = "kit-10-varetas-fibra-preta";
+  const pairPrice = 50;
+  const pairSaving = 5;
+  const packageBySku = {"difusor-sakura-100":6,"difusor-sakura-150":6,"home-sakura-250":3,"home-sakura-vidro-250":3,"difusor-luz-100":6,"difusor-luz-150":6,"home-luz-250":3,"home-luz-vidro-250":3,"difusor-pausa-100":6,"difusor-pausa-150":6,"home-pausa-250":3,"home-pausa-vidro-250":3,"difusor-cumaru-100":6,"difusor-cumaru-150":6,"home-cumaru-250":3,"home-cumaru-vidro-250":3};
+  const packageNotes = {"3":"Inclui caixa premium e sacola AMEVURI com alça de veludo.","6":"Inclui caixa premium, sacola AMEVURI com alça de veludo e 1 kit de varetas."};
+  function showIncluded(root, id) {
+    const label = root.querySelector("[data-inclusos]");
+    if (!label) return;
+    label.textContent = packageNotes[packageBySku[id]] || "";
+    label.hidden = !label.textContent;
+  }
+  function appendIncluded(container, id) {
+    const text = packageNotes[packageBySku[id]];
+    if (!text) return;
+    const line = document.createElement("span");
+    line.className = "conteudo-compra";
+    line.textContent = text;
+    container.append(line);
+  }
+  // Só kits avulsos e refis de difusor participam da promoção, um de cada por par.
+  function promotion(cart) {
+    const refills = cart.reduce((n, item) => n + (refillIds.has(item.id) ? item.quantity : 0), 0);
+    const kits = cart.find(item => item.id === kitId)?.quantity || 0;
+    const pairs = Math.min(refills, kits);
+    return {pairs, discount: pairs * pairSaving, unpaired: refills - pairs};
+  }
+  function cartSubtotal() {
     const cart = getCart();
-    const found = cart.find((i) => i.id === id);
-    const max = Math.max(0, Math.min(10, Number(liveStock[id] ?? 10)));
-    const nextQty = Math.min(max, (found?.quantity || 0) + quantity);
-    if (found) found.quantity = nextQty;
-    else if (nextQty > 0) cart.push({ id, quantity: nextQty });
+    return cart.reduce((n, item) => n + PRODUCTS[item.id].price * item.quantity, 0) - promotion(cart).discount;
+  }
+  function renderSavings(line, cart) {
+    if (!line) return;
+    const {pairs, discount} = promotion(cart);
+    line.hidden = pairs === 0;
+    line.replaceChildren();
+    if (pairs) {
+      const text = document.createElement("span"), price = document.createElement("strong");
+      text.textContent = "Desconto · Refil + kit" + (pairs > 1 ? " × " + pairs : "");
+      price.textContent = "− " + money(discount);
+      line.append(text, price);
+    }
+  }
+
+  // A escolha do aroma é feita no cartão do refil. O kit sempre tem SKU próprio.
+  const refillBox = document.getElementById("refil-difusor");
+  const pairButton = refillBox?.querySelector("[data-add-pair]");
+  const refillId = () => refillBox.querySelector("[data-choice]")?.value ||
+    refillBox.querySelector("[data-add-cart]").dataset.sku;
+  // Acessórios sem aroma mantêm o limite por pedido já existente na prévia.
+  const maxUnits = (id) => Math.min(10, Math.max(0, liveStock[id] ?? 10));
+  const hasRoom = (cart, id) =>
+    (cart.find(item => item.id === id)?.quantity || 0) < maxUnits(id);
+
+  function updateStock(cart=getCart()) {
+    const quantities = new Map(cart.map(i => [i.id, i.quantity]));
+    document.querySelectorAll("[data-stock-sku]").forEach(label => {
+      const id = label.dataset.stockSku;
+      const stock = liveStock[id];
+      if (stock == null) { label.textContent = "Consulte a disponibilidade"; return; }
+      const qty = quantities.get(id) || 0;
+      const text = stock ? "Em estoque · " + stock + (stock === 1 ? " unidade" : " unidades") +
+        (qty ? " · " + qty + " na sacola" : "") : "Esgotado";
+      if (label.textContent !== text) label.textContent = text;
+    });
+    document.querySelectorAll("[data-add-cart][data-sku],[data-carousel-buy][data-sku],[data-collection-buy][data-sku]").forEach(btn => {
+      const id = btn.dataset.sku;
+      if (!PRODUCTS[id]) return;
+      const full = !hasRoom(cart,id);
+      if (!btn.dataset.buyLabel) btn.dataset.buyLabel = btn.textContent;
+      btn.disabled = full;
+      const text = full ? (maxUnits(id) ? "Limite atingido" : "Esgotado") : btn.dataset.buyLabel;
+      if (btn.textContent !== text) btn.textContent = text;
+    });
+  }
+
+  function showKitOffer(cart) {
+    const offer = document.querySelector("[data-cart-kit]");
+    if (offer) {
+      offer.hidden = !promotion(cart).unpaired || !hasRoom(cart,kitId);
+    }
+    renderSavings(document.querySelector(".cart-panel [data-pair-saving]"), cart);
+    if (pairButton) {
+      const id = refillId();
+      pairButton.disabled = !refillIds.has(id) || !hasRoom(cart, id) || !hasRoom(cart, kitId);
+      pairButton.textContent = pairButton.disabled
+        ? (!maxUnits(kitId) ? "Kit esgotado" : !maxUnits(id) ? "Refil esgotado" : "Limite da sacola atingido")
+        : "Adicionar refil + kit · " + money(pairPrice);
+    }
+  }
+
+  function addItem(id, quantity = 1, withKit = false) {
+    if (!Object.hasOwn(PRODUCTS, id)) return;
+    const cart = getCart();
+    if (!hasRoom(cart,id)) return;
+    // Valida os dois produtos antes de gravar a sacola, sem adicionar um par incompleto.
+    if (withKit && (!refillIds.has(id) || !hasRoom(cart, id) || !hasRoom(cart, kitId))) {
+      renderCart();
+      return;
+    }
+    for (const sku of withKit ? [id, kitId] : [id]) {
+      const found = cart.find(item => item.id === sku);
+      const nextQty = Math.min(maxUnits(sku), (found?.quantity || 0) + quantity);
+      if (found) found.quantity = nextQty;
+      else if (nextQty > 0) cart.push({id: sku, quantity: nextQty});
+    }
     saveCart(cart);
     openCart();
   }
+  pairButton?.addEventListener("click", () => addItem(refillId(), 1, true));
+  refillBox?.querySelector("[data-choice]")?.addEventListener("change", () => showKitOffer(getCart()));
+
   function setQty(id, quantity) {
     const cart = getCart();
     const item = cart.find((i) => i.id === id);
     if (!item) return;
-    const max = Math.max(0, Math.min(10, Number(liveStock[id] ?? 10)));
+    const max = maxUnits(id);
     item.quantity = Math.max(0, Math.min(max, quantity));
     saveCart(cart.filter((i) => i.quantity > 0));
   }
@@ -151,7 +238,11 @@
           <p class="eyebrow">Sua escolha</p><h2 id="cart-title">Sacola AMEVURI</h2>
           <p class="cart-intro">Escolhas para a atmosfera da sua casa, reunidas em um só lugar.</p>
           <div class="cart-items" data-cart-items></div><div class="cart-empty" data-cart-empty>Sua sacola ainda está vazia.</div>
-          <div class="cart-summary"><span>Subtotal</span><strong data-cart-subtotal>R$ 0,00</strong></div>
+          <aside class="sugestao-varetas" data-cart-kit hidden aria-label="Para acompanhar seu refil">
+   <a class="kit-detalhes" href="/kit-10-varetas-fibra-preta"><img width="72" height="72" src="/assets/colecoes/kit-10-varetas-fibra-preta.png" alt="" loading="lazy">
+   <span><small>Para acompanhar seu refil</small><strong>Kit com 10 varetas de fibra preta</strong><span class="kit-valor">Kit avulso · R$ 15,00</span></span></a>
+   <span class="preco-conjunto">Refil + kit de <s>R$ 55,00</s> por <strong>R$ 50,00</strong></span>
+   <button type="button" data-add-cart data-sku="kit-10-varetas-fibra-preta">Adicionar kit por mais R$ 10,00</button></aside><div class="desconto-refil" data-pair-saving hidden></div><div class="cart-summary"><span>Subtotal</span><strong data-cart-subtotal>R$ 0,00</strong></div>
           <p class="cart-shipping-note">Frete calculado no checkout.</p>
           <a class="btn btn-primary cart-checkout" href="/checkout" data-cart-checkout>Continuar para entrega</a>
         </div></aside>`,
@@ -167,16 +258,20 @@
   function openCart() {
     const d = document.querySelector(".cart-drawer");
     if (d) {
+      if(!d.classList.contains('open'))lastControl=document.activeElement;
+      if(document.body.classList.contains('menu-open'))document.querySelector('.menu-btn')?.click();
       d.classList.add("open");
       d.setAttribute("aria-hidden", "false");
       document.body.classList.add("cart-open");
+      d.querySelector('.cart-close').focus({preventScroll:true});
       renderCart();
     }
   }
   function closeCart() {
     const d = document.querySelector(".cart-drawer");
     if (d) {
-      d.classList.remove("open");
+      if(!d.classList.contains('open'))return;
+      lastControl?.focus({preventScroll:true});d.classList.remove("open");
       d.setAttribute("aria-hidden", "true");
       document.body.classList.remove("cart-open");
     }
@@ -201,50 +296,22 @@
         <button class="cart-remove" type="button">Remover</button>`;
       const q = row.querySelectorAll(".cart-qty button");
       q[0].onclick = () => setQty(item.id, item.quantity - 1);
+      q[1].disabled = !hasRoom(cart,item.id);
+      if (q[1].disabled) {
+        const label = document.createElement('span');
+        label.textContent = liveStock[item.id] ? 'Todas as unidades disponíveis estão na sacola.' : 'Limite por pedido atingido.';
+        row.querySelector('.cart-item-copy').append(label);
+      }
       q[1].onclick = () => setQty(item.id, item.quantity + 1);
       row.querySelector(".cart-remove").onclick = () => removeItem(item.id);
-      box.appendChild(row);
+      appendIncluded(row.querySelector(".cart-item-copy"),item.id); box.appendChild(row);
     });
+    showKitOffer(cart);
+    updateStock(cart);
     const sub = document.querySelector("[data-cart-subtotal]");
     if (sub) sub.textContent = money(cartSubtotal());
     const checkout = document.querySelector("[data-cart-checkout]");
     if (checkout) checkout.classList.toggle("disabled", cart.length === 0);
-  }
-
-  async function loadStock() {
-    try {
-      const r = await fetch("/api/inventory", {
-        headers: { accept: "application/json" },
-      });
-      if (!r.ok) return;
-      const data = await r.json();
-      if (!data.ok) return;
-      liveStock = Object.fromEntries(data.products.map((p) => [p.id, p.stock]));
-      document.querySelectorAll("[data-stock-sku]").forEach((el) => {
-        const n = liveStock[el.dataset.stockSku];
-        if (Number.isFinite(n))
-          el.textContent =
-            n > 0
-              ? n <= 3
-                ? `Últimas ${n} unidades`
-                : "Disponível"
-              : "Esgotado";
-      });
-      document.querySelectorAll("[data-sku]").forEach((btn) => {
-        const n = liveStock[btn.dataset.sku];
-        if (n <= 0) {
-          btn.disabled = true;
-          btn.textContent = "Esgotado";
-        }
-      });
-      [
-        ...new Set(
-          [...document.querySelectorAll("[data-format-price]")].map(
-            (i) => i.name,
-          ),
-        ),
-      ].forEach(updateProductFormat);
-    } catch {}
   }
 
   function bindBuyButtons() {
@@ -287,12 +354,12 @@
         : "home";
     const photo = document.querySelector(".real-product-main");
     if (photo) {
-      photo.src = p.id.startsWith("mini-") ? `/assets/miniaturas/${scent}-20g.png` :
+      photo.src = p.id.startsWith("mini-") ? `assets/miniaturas/${scent}-20g.png` :
         format === "home"
           ? scent === "cumaru"
             ? "/assets/home-parfum-2026/raiz-principal.webp"
             : "/assets/home-parfum-2026/flor-principal.webp"
-          : `/assets/catalog-v2/${scent}-${format}.webp`;
+          : `assets/catalog-v2/${scent}-${format}.webp`;
       photo.alt = `${p.name} ${p.size} ${p.fragrance} AMEVURI`;
       photo.classList.remove("img-failed");
       const caption = photo.closest("figure")?.querySelector("figcaption");
@@ -360,6 +427,21 @@
     }
   }
 
+  async function loadStock() {
+    try {
+      const res = await fetch("/api/inventory", {cache:"no-store", headers:{accept:"application/json"}, signal:AbortSignal.timeout(8000)});
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.ok || !Array.isArray(data.products)) return;
+      for (const p of data.products) {
+        if (Object.hasOwn(PRODUCTS, p.id) && Number.isInteger(p.stock)) liveStock[p.id] = p.stock;
+      }
+      renderCart();
+    } catch {
+      // O servidor volta a validar disponibilidade e preço ao reservar o pedido.
+    }
+  }
+
   function checkoutPage() {
     const root = document.querySelector("[data-checkout]");
     if (!root) return;
@@ -376,12 +458,14 @@
       const row = document.createElement("div");
       row.className = "checkout-item";
       row.innerHTML = `<div><strong>${p.name} · ${p.size}</strong><span>${p.fragrance} × ${i.quantity}</span></div><b>${money(p.price * i.quantity)}</b>`;
-      itemsBox.appendChild(row);
+      appendIncluded(row.firstElementChild,i.id); itemsBox.appendChild(row);
     });
+    renderSavings(root.querySelector("[data-pair-saving]"),cart);
     root.querySelector("[data-checkout-subtotal]").textContent =
       money(cartSubtotal());
     root.querySelector("[data-checkout-total]").textContent =
       money(cartSubtotal());
+
 
     let selectedShipping = null;
     let selectedCredit = 0;
@@ -868,16 +952,23 @@
   renderCart();
   bindBuyButtons();
   loadStock().then(() => {
+    if (checkoutSelectionReady) checkoutPage();
     document
       .querySelectorAll("[data-format-price]:checked")
       .forEach((i) => updateProductFormat(i.name));
   });
-  if (checkoutSelectionReady) checkoutPage();
+
   orderConfirmation();
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeCart();
   });
-  window.AMEVURI_CART = { addItem, getCart, PRODUCTS, money };
+  window.addEventListener("pageshow", e => {
+    if (e.persisted && !document.querySelector("[data-checkout]")) loadStock();
+  });
+  window.addEventListener("storage", e => {
+    if (e.key === CART_KEY) renderCart();
+  });
+  window.AMEVURI_CART = { addItem, getCart, PRODUCTS, money, showIncluded, updateStock, liveStock };
 })();
 
 

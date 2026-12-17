@@ -3,15 +3,15 @@ window.AMEVURI_COLLECTIONS = [
     "id": "cumaru",
     "route": "cumaru-sandalo",
     "name": "Cumaru & Sândalo",
-    "family": "Oriental amadeirado",
+    "family": "Oriental madeira",
     "color": "#0f3b2f",
     "soft": "#eee7dc",
     "personality": "Quente · Cremosa · Luxuosa",
     "description": "Madeiras envolventes, calor macio e cremosidade compõem uma assinatura de presença, acolhimento e profundidade.",
     "notes": [
-      "Cumaru, Musk, Madeira de Cashmere",
-      "Sândalo, Baunilha",
-      "Madeira Seca, Cedro"
+      "Madeira seca, Cedro",
+      "Cumaru, Musk, Madeira de cashmere",
+      "Sândalo, Baunilha"
     ],
     "rooms": "Salas, quartos, closets e momentos de relaxamento.",
     "images": [
@@ -19,49 +19,49 @@ window.AMEVURI_COLLECTIONS = [
       "/assets/home-parfum-2026/raiz-principal.webp",
       "/assets/catalog-v2/cumaru-wax-melts.webp",
       "/assets/miniaturas/cumaru-20g.png",
-      "/assets/catalog-v2/cumaru-difusor.webp"
+      "/assets/colecoes/picolo-raiz.png"
     ],
     "map": "/assets/catalog-v2/cumaru-linha.webp",
     "products": [
       {
         "key": "vela",
         "name": "Vela Aromática",
-        "size": "130g",
+        "size": "130 g",
         "image": "/assets/catalog-v2/cumaru-vela.webp",
         "sku": "vela-cumaru-120",
-        "price": 69.99
+        "price": 80
       },
       {
         "key": "home",
         "name": "Home Parfum Raiz",
-        "size": "250 ml",
+        "size": "250 mL · PET",
         "image": "/assets/home-parfum-2026/raiz-principal.webp",
         "sku": "home-cumaru-250",
-        "price": 50.00
+        "price": 70
       },
       {
         "key": "wax",
         "name": "Wax Melts",
-        "size": "80g",
+        "size": "80 g",
         "image": "/assets/catalog-v2/cumaru-wax-melts.webp",
         "sku": "wax-cumaru-60",
-        "price": 39.99
+        "price": 60
       },
       {
         "key": "mini",
         "name": "Miniatura de Vela",
-        "size": "20g",
+        "size": "20 g",
         "image": "/assets/miniaturas/cumaru-20g.png",
         "sku": "mini-cumaru-20",
-        "price": 8.99
+        "price": 10
       },
       {
         "key": "difusor",
-        "name": "Difusor de Varetas",
-        "size": "100 ml",
-        "image": "/assets/catalog-v2/cumaru-difusor.webp",
+        "name": "Difusor Picolo",
+        "size": "100 mL",
+        "image": "/assets/colecoes/picolo-raiz.png",
         "sku": "difusor-cumaru-100",
-        "price": 60.00
+        "price": 80
       }
     ]
   },
@@ -85,48 +85,48 @@ window.AMEVURI_COLLECTIONS = [
       "/assets/home-parfum-2026/flor-principal.webp",
       "/assets/wax-melts.png",
       "/assets/miniatura.png",
-      "/assets/difusor.png"
+      "/assets/colecoes/picolo-flor.png"
     ],
     "products": [
       {
         "key": "vela",
         "name": "Vela Aromática",
-        "size": "130g",
+        "size": "130 g",
         "image": "/assets/vela.png",
         "sku": "vela-sakura-120",
-        "price": 69.99
+        "price": 80
       },
       {
         "key": "home",
         "name": "Home Parfum Flor",
-        "size": "250 ml",
+        "size": "250 mL · PET",
         "image": "/assets/home-parfum-2026/flor-principal.webp",
         "sku": "home-sakura-250",
-        "price": 50.00
+        "price": 70
       },
       {
         "key": "wax",
         "name": "Wax Melts",
-        "size": "80g",
+        "size": "80 g",
         "image": "/assets/wax-melts.png",
         "sku": "wax-sakura-60",
-        "price": 39.99
+        "price": 60
       },
       {
         "key": "mini",
         "name": "Miniatura de Vela",
-        "size": "20g",
+        "size": "20 g",
         "image": "/assets/miniatura.png",
         "sku": "mini-sakura-20",
-        "price": 8.99
+        "price": 10
       },
       {
         "key": "difusor",
-        "name": "Difusor de Varetas",
-        "size": "100 ml",
-        "image": "/assets/difusor.png",
+        "name": "Difusor Picolo",
+        "size": "100 mL",
+        "image": "/assets/colecoes/picolo-flor.png",
         "sku": "difusor-sakura-100",
-        "price": 60.00
+        "price": 80
       }
     ]
   }

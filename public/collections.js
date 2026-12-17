@@ -17,7 +17,7 @@
   };
   const status = root.querySelector('[data-collection-stock]');
   const actions = root.querySelector('[data-collection-actions]');
-  let stock = {};
+  const stock = window.AMEVURI_CART.liveStock;
   const requested = new URLSearchParams(location.search).get('formato');
   const requestedInput = inputs.find(i => i.value === requested);
   if (requestedInput) requestedInput.checked = true;
@@ -25,6 +25,7 @@
     const selected = inputs.find(i => i.checked);
     const product = collection.products.find(p => p.key === selected?.value);
     if (!product) return;
+    window.AMEVURI_CART.showIncluded(root, product.sku);
     photo.src = product.image;
     for (const thumb of thumbnails) {
       thumb.setAttribute('aria-pressed', String(thumb.dataset.formatThumbnail === product.key));
@@ -48,7 +49,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn btn-primary';
-      button.dataset.collectionBuy = '';
+      button.dataset.collectionBuy = ''; button.dataset.sku = product.sku;
       button.disabled = Number.isFinite(available) && available <= 0;
       button.textContent = button.disabled ? 'Esgotado' : 'Adicionar à sacola';
       button.addEventListener('click', () => window.AMEVURI_CART.addItem(product.sku));
@@ -61,6 +62,9 @@
     inquiry.className = registered ? 'text-link' : 'btn btn-primary';
     inquiry.textContent = registered ? 'Falar com a AMEVURI' : 'Consultar compra pelo WhatsApp';
     actions.append(inquiry);
+    status.dataset.stockSku = product.sku;
+    status.classList.add('saldo-estoque');
+    window.AMEVURI_CART.updateStock();
   }
   inputs.forEach(input => input.addEventListener('change', render));
   thumbnails.forEach(thumb => thumb.addEventListener('click', () => {
@@ -78,11 +82,4 @@
     root.querySelector('.collection-options')?.scrollIntoView({behavior: 'auto', block: 'center'});
   });
   render();
-  fetch('/api/inventory', {headers:{accept:'application/json'}})
-    .then(r => r.ok ? r.json() : null)
-    .then(data => {
-      if (!data?.ok || !Array.isArray(data.products)) return;
-      stock = Object.fromEntries(data.products.map(p => [p.id, p.stock]));
-      render();
-    }).catch(() => {});
 })();

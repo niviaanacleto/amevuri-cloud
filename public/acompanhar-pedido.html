@@ -1,62 +1,34 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0f3b2f" />
-    <meta name="robots" content="noindex,nofollow" />
-    <link
-      rel="icon"
-      href="/assets/favicon-amevuri-exact.png"
-      type="image/png"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0f3b2f">
+    <meta name="robots" content="noindex,nofollow">
+    <link rel="icon" href="/assets/favicon-amevuri-exact.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
     <title>Acompanhar pedido | AMEVURI</title>
-  </head>
+  <link rel="stylesheet" href="/vitrine.css"></head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/index.html"
-        ><img
-          class="brand-mark"
-          src="/assets/brand-symbol-320.webp"
-          alt=""
-          width="40"
-          height="37"
-        /><span>AMEVURI</span></a
-      >
+      <a class="brand" href="/"><img src="/assets/colecoes/a3b9f287a37fbfdc.png" class="novo-logo" alt="AMEVURI" width="146" height="73"></a>
     </header>
     <div class="page-nav">
-      <a class="page-back" href="/index.html" data-smart-back
-        ><span aria-hidden="true">←</span><span>Voltar</span></a
-      >
+      <a class="page-back" href="/index.html" data-smart-back><span aria-hidden="true">←</span><span>Voltar</span></a>
     </div>
     <main class="order-track-page section-pad" data-order-track>
       <p class="eyebrow">Acompanhamento</p>
-      <h1>Seu pedido,<br /><em>em cada etapa.</em></h1>
+      <h1>Seu pedido,<br><em>em cada etapa.</em></h1>
       <p class="lead">
         Informe o número do pedido e o mesmo email utilizado na compra. Aqui
         você acompanha confirmação, preparação, envio, rastreio e entrega.
       </p>
       <form class="track-form" data-track-form>
-        <label
-          >Número do pedido<input
-            name="orderId"
-            placeholder="Número informado na compra"
-            required
-        /></label>
-        <label
-          >Email da compra<input
-            type="email"
-            name="email"
-            autocomplete="email"
-            required
-        /></label>
+        <label>Número do pedido<input name="orderId" placeholder="Número informado na compra" required></label>
+        <label>Email da compra<input type="email" name="email" autocomplete="email" required></label>
         <button class="btn btn-primary" type="submit">Acompanhar pedido</button>
       </form>
       <p class="notice" data-track-message>
@@ -65,40 +37,22 @@
       </p>
       <section class="track-result" data-track-result hidden>
         <div class="track-status">
-          <span class="eyebrow">Status atual</span
-          ><strong data-track-status>A consultar</strong
-          ><small data-track-updated></small>
+          <span class="eyebrow">Status atual</span><strong data-track-status>A consultar</strong><small data-track-updated></small>
         </div>
         <div class="track-timeline" data-track-timeline></div>
         <div class="tracking-card" data-tracking-card hidden>
-          <span>Código de rastreio</span><strong data-tracking-code></strong
-          ><a
-            class="text-link"
-            data-tracking-link
-            target="_blank"
-            rel="noopener"
-            >Acompanhar na transportadora →</a
-          >
+          <span>Código de rastreio</span><strong data-tracking-code></strong><a class="text-link" data-tracking-link target="_blank" rel="noopener">Acompanhar na transportadora →</a>
         </div>
         <div class="track-items" data-track-items></div>
       </section>
     </main>
     <footer class="footer section-pad">
       <div class="footer-brand">
-        <img
-          src="/assets/amevuri-logo.webp"
-          alt="AMEVURI"
-          width="180"
-          height="180"
-        />
+        <img src="/assets/colecoes/a3b9f287a37fbfdc.png" alt="AMEVURI" width="180" height="180" class="novo-logo">
         <p>Perfume, matéria e memória.</p>
       </div>
       <div class="footer-links"><a href="/trocas-e-devolucoes">Trocas e devoluções</a>
-        <a href="/colecao">Criações</a
-        ><a href="/acompanhar-pedido">Acompanhar pedido</a
-        ><a href="https://wa.me/5521971133616" target="_blank" rel="noopener"
-          >WhatsApp · (21) 97113 3616</a
-        >
+        <a href="/colecao">Criações</a><a href="/acompanhar-pedido">Acompanhar pedido</a><a href="https://wa.me/5521971133616" rel="noopener noreferrer" target="_blank">WhatsApp · (21) 97113 3616</a>
       </div>
       <div class="footer-meta">
         <span>© 2026 AMEVURI</span><span>Perfumaria para o lar · Brasil</span>
@@ -203,5 +157,5 @@
         });
       })();
     </script>
-  </body>
+  <script src="/vitrine.js"></script></body>
 </html>
