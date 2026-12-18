@@ -19,7 +19,7 @@ window.AMEVURI_COLLECTIONS = [
       "/assets/home-parfum-2026/raiz-principal.webp",
       "/assets/catalog-v2/cumaru-wax-melts.webp",
       "/assets/miniaturas/cumaru-20g.png",
-      "/assets/colecoes/picolo-raiz.png"
+      "/assets/colecoes/difusor-100ml-raiz.png"
     ],
     "map": "/assets/catalog-v2/cumaru-linha.webp",
     "products": [
@@ -57,9 +57,9 @@ window.AMEVURI_COLLECTIONS = [
       },
       {
         "key": "difusor",
-        "name": "Difusor Picolo",
+        "name": "Difusor 100ml",
         "size": "100 mL",
-        "image": "/assets/colecoes/picolo-raiz.png",
+        "image": "/assets/colecoes/difusor-100ml-raiz.png",
         "sku": "difusor-cumaru-100",
         "price": 80
       }
@@ -85,7 +85,7 @@ window.AMEVURI_COLLECTIONS = [
       "/assets/home-parfum-2026/flor-principal.webp",
       "/assets/wax-melts.png",
       "/assets/miniatura.png",
-      "/assets/colecoes/picolo-flor.png"
+      "/assets/colecoes/difusor-100ml-flor.png"
     ],
     "products": [
       {
@@ -122,9 +122,9 @@ window.AMEVURI_COLLECTIONS = [
       },
       {
         "key": "difusor",
-        "name": "Difusor Picolo",
+        "name": "Difusor 100ml",
         "size": "100 mL",
-        "image": "/assets/colecoes/picolo-flor.png",
+        "image": "/assets/colecoes/difusor-100ml-flor.png",
         "sku": "difusor-sakura-100",
         "price": 80
       }

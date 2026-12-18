@@ -24,12 +24,7 @@
   font: 500 clamp(27px, 3vw, 41px)/1.08 "Cormorant Garamond", Georgia, serif;
   color: #143c30;
 }
-.home-product-carousel .home-product-count {
-  white-space: nowrap;
-  color: #65716b;
-  font: 500 12px/1.5 "Inter", sans-serif;
-  letter-spacing: .13em;
-}
+
 .home-product-carousel .home-product-stage {
   display: grid;
   grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
@@ -117,34 +112,6 @@
 .home-product-carousel .home-product-view:focus-visible {
   background: #e7e6dd;
 }
-.home-product-carousel .home-product-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  margin-top: 17px;
-}
-.home-product-carousel .home-product-arrow-group {
-  display: flex;
-  gap: 10px;
-}
-.home-product-carousel .home-product-arrow {
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgba(15, 59, 47, .35);
-  color: #143c30;
-  background: transparent;
-  display: grid;
-  place-items: center;
-  font: 400 25px/1 "Inter", sans-serif;
-  cursor: pointer;
-  transition: color .2s, background .2s;
-}
-.home-product-carousel .home-product-arrow:hover,
-.home-product-carousel .home-product-arrow:focus-visible {
-  color: #fbf8f2;
-  background: #143c30;
-}
 .home-product-carousel .home-product-all {
   font: 600 11px/1.5 "Inter", sans-serif;
   color: #143c30;
@@ -177,15 +144,11 @@
     grid-template-columns: 1fr;
   }
   .home-product-carousel .home-product-top { gap: 10px; }
-  .home-product-carousel .home-product-arrow {
-    width: 45px;
-    height: 45px;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .home-product-carousel .home-product-buy,
-  .home-product-carousel .home-product-view,
-  .home-product-carousel .home-product-arrow { transition: none; }
+  .home-product-carousel .home-product-view{transition:none}
 }
 /* Visual de campanha: vitrine consistente com a nova faixa de entrega. */
 .amevuri-home .home-product-carousel {
@@ -208,9 +171,7 @@
   font-size: clamp(26px, 2.5vw, 34px);
   font-weight: 600;
 }
-.amevuri-home .home-product-carousel .home-product-arrow {
-  border-color: #143c30;
-}
+
 @media (max-width: 720px) {
   .amevuri-home .home-product-carousel {
     padding-top: 28px;
@@ -218,4 +179,134 @@
   .amevuri-home .home-product-carousel .home-product-heading {
     font-size: 32px;
   }
+}
+
+.amevuri-home .esferas{scroll-margin-top:0;background:#f6f3eb;padding-inline:max(4.7vw,calc((100vw - 1230px)/2));padding-block:38px 32px}
+.amevuri-home .esferas .home-product-kicker{color:#86652e;font:500 11px/1.4 var(--texto);letter-spacing:.19em}
+.amevuri-home .esferas .home-product-heading{font:500 clamp(30px,3.6vw,48px)/1.1 var(--titulo);letter-spacing:-.035em;text-wrap:balance}
+.esferas .home-product-top{margin-bottom:24px}
+.esferas .home-product-all{flex-shrink:0;font:500 13px var(--texto);padding-bottom:5px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#aa8a53}
+.esferas .home-product-stage{grid-template-columns:minmax(0,47%) minmax(0,53%);align-items:stretch;gap:0;background:#fffcf6;min-height:0;isolation:isolate}
+.esferas .lado-foto{position:relative;display:flex;flex-direction:column;min-width:0;background:linear-gradient(130deg,#faf7f0,#eeeae1);background:radial-gradient(ellipse at 44% 37%,#fffefb 13%,#ffffff44 67%,#e2d9bc33 100%),linear-gradient(135deg,color-mix(in srgb,var(--cor),#fff 50%),#f7f4ec 86%);justify-content:center;color:var(--verde);overflow:hidden}
+.amevuri-home .esferas .home-product-picture{padding:16px 18px 6px;margin:0;position:relative;flex:1 1 auto;touch-action:pan-y pinch-zoom;user-select:none;background:none;min-height:290px;height:clamp(300px,25.5vw,354px);box-sizing:border-box}
+.amevuri-home .esferas .home-product-picture img{position:absolute;inset:5% 4% 1%;width:92%;height:94%;max-width:none;object-fit:contain!important;background:transparent!important;-webkit-user-drag:none;pointer-events:none}
+.amevuri-home .esferas .home-product-picture.isolado img{mix-blend-mode:multiply}
+.esferas .nota-foto{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);font:500 12px/1.4 var(--texto);padding:6px 10px;background:#fffdf4ed;color:var(--verde);white-space:nowrap}
+.amevuri-home .esferas .sem-foto img{width:auto;height:91%;inset:4% 0 auto;aspect-ratio:1;margin:auto;max-width:92%;object-fit:cover!important;border-radius:50%}
+.esferas .jardim{padding:14px 10px 22px;width:100%;align-self:center}
+.esferas .escolher-aroma{position:relative;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(96%,410px);--diam:clamp(52px,4.9vw,64px)}
+.esferas .escolher-aroma:before{content:'';height:1px;background:linear-gradient(90deg,transparent,#b5965c77 14% 86%,transparent);position:absolute;top:calc(7px + var(--diam)/2);inset-inline:0}
+.esferas :is(.escolher-aroma,.escolher-ritual,.escolher-tamanho) button{appearance:none;letter-spacing:0;text-transform:none;background:none;padding:0;font-family:var(--texto);color:#244638;border:0;cursor:pointer}
+.esferas .escolher-aroma button{display:flex;flex-direction:column;align-items:center;gap:11px;padding-top:7px;position:relative;isolation:isolate}
+.esferas .cristal{width:var(--diam);height:var(--diam);display:block;position:relative;border-radius:50%;background:var(--cor);box-shadow:0 7px 10px -4px #53330e55,0 0 0 .7px #95784666;transition:transform .35s}
+.esferas .cristal>img{display:block;border-radius:50%;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.esferas .cristal:before,.esferas .cristal:after{content:'';position:absolute;border-radius:50%;z-index:1;pointer-events:none}
+.esferas .cristal:before{inset:0;background:radial-gradient(ellipse 25% 13% at 31% 17%,#fffc,transparent),radial-gradient(ellipse 42% 11% at 55% 92%,#fffad4aa,transparent),radial-gradient(circle at 51% 54%,transparent 53%,#fff4 64%,#38230a44 75%);box-shadow:inset 1px 2px 3px #ffffffe0,inset -2px -5px 7px #42200055,inset 1px 1px 1px #fffffff5}
+.esferas .cristal:after{inset:-5px;border:1px solid transparent;transition:border-color .26s}
+.esferas [data-esfera][aria-pressed=true] .cristal:after{border-color:#977128;box-shadow:0 0 0 2px #fdfaf0 inset}
+.esferas .home-product-details{padding:clamp(18px,2.25vw,36px) clamp(24px,3.4vw,52px);align-self:center}
+.esferas .escolher-ritual{display:grid;grid-template-columns:.86fr 1fr 1.27fr 1.04fr;position:relative;border-bottom:1px solid #dbd6c8;margin:0 0 24px}
+.esferas .escolher-ritual button{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 13px/1.4 var(--texto);position:relative;min-width:0;padding:2px 0 13px;color:#56685b}
+.esferas .escolher-ritual svg{display:block;width:36px;height:36px;stroke-width:1.4}
+.esferas .escolher-ritual button:after{content:'';position:absolute;height:2px;bottom:-1px;inset-inline:10%;background:#aa8040;transform:scaleX(0);transition:transform .27s}
+.esferas .escolher-ritual button[aria-pressed=true]:after{transform:scaleX(1)}
+.esferas .escolher-ritual button[aria-pressed=true]{color:#103e30;font-weight:600}
+.esferas .escolher-ritual button[aria-pressed=true] svg{color:#9f7736;stroke-width:1.65}
+.esferas .home-product-family{font-size:11px;color:#886126;letter-spacing:.15em;margin:0 0 6px}
+.amevuri-home .esferas .home-product-name{font:500 clamp(34px,3.7vw,52px)/1.08 var(--titulo);letter-spacing:-.035em;margin:0 0 6px;text-wrap:balance}
+.esferas .home-product-size{font:400 14px/1.55 var(--texto);margin:0;color:#496357}
+.esferas .escolher-tamanho{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 0}
+.esferas [hidden]{display:none!important}
+.esferas .escolher-tamanho button{border:1px solid #c6c6b8;font:500 13px/1.3 var(--texto);padding:8px 15px;min-height:39px}
+.esferas .escolher-tamanho button[aria-pressed=true]{background:#e9eee4;border-color:#174432;color:#113a2e;box-shadow:inset 0 0 0 .4px #174432}
+.esferas .valor-saldo{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin:19px 0 14px}
+.amevuri-home .esferas .home-product-details .valor-saldo>*{margin:0}
+.amevuri-home .esferas .home-product-details .valor-saldo .home-product-price{font:500 clamp(24px,2.1vw,30px)/1.15 var(--texto);letter-spacing:-.04em}
+.esferas .home-product-details>p.itens-inclusos{font-size:13px;max-width:51ch;margin:0 0 19px}
+.esferas .home-product-actions>*{min-height:46px;font-size:11px}
+.esferas .home-product-buy:disabled{opacity:.75;cursor:not-allowed}
+.esferas :is(button,a):focus-visible{outline:2px solid #87631e;outline-offset:3px;z-index:2}
+.esferas .anuncio-esfera{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;margin:0}
+@media(hover:hover){
+.esferas [data-esfera]:hover .cristal{transform:translateY(-3px) scale(1.045)}
+.esferas [data-esfera]:hover .cristal:after{border-color:#a7884d}
+.esferas .escolher-ritual button:hover,.esferas .escolher-tamanho button:hover{color:#886126;border-color:#96733b}
+}
+@media(min-width:801px) and (max-width:1020px){
+.amevuri-home .esferas{padding-inline:3vw}
+.esferas .home-product-stage{grid-template-columns:43% 57%}
+.esferas .home-product-details{padding:24px 20px}
+.esferas .home-product-actions>*{font-size:10px;padding:11px}
+.esferas .escolher-ritual button{font-size:12px}
+.esferas .escolher-tamanho button{padding:8px 10px;font-size:12px}
+}
+@media(max-width:800px){
+.amevuri-home .esferas{padding:24px max(14px,calc((100vw - 570px)/2)) 28px;scroll-margin-top:0}
+.esferas .home-product-stage{grid-template-columns:1fr}
+.esferas .home-product-top{display:block;margin:0 0 15px}
+.amevuri-home .esferas .home-product-heading{font-size:clamp(28px,7.5vw,37px);line-height:1.02}
+.esferas .home-product-all{display:inline-block;font-size:12px;padding:10px 0 4px}
+.amevuri-home .esferas .home-product-picture{height:clamp(175px,50vw,260px);min-height:0;flex:none;padding:0}
+.esferas .jardim{padding:8px 8px 16px}
+.esferas .escolher-aroma{--diam:clamp(43px,11.6vw,54px);width:min(98%,360px)}
+.esferas .escolher-aroma button{gap:9px}
+.esferas .home-product-details{padding:16px clamp(14px,4vw,26px) 20px}
+.esferas .escolher-ritual{margin-bottom:18px;grid-template-columns:.75fr .94fr 1.32fr 1.12fr}
+.esferas .escolher-ritual svg{width:29px;height:29px}
+.esferas .escolher-ritual button{font-size:clamp(10px,2.94vw,13px);gap:4px;padding:0 0 9px}
+.esferas .home-product-family{font-size:10px;letter-spacing:.12em}
+.amevuri-home .esferas .home-product-name{font-size:clamp(31px,8.35vw,39px)}
+.esferas .home-product-size,.esferas .home-product-details>p.itens-inclusos{font-size:12px}
+.esferas .escolher-tamanho{gap:5px;margin-top:11px}
+.esferas .escolher-tamanho button{font-size:clamp(11px,3.1vw,13px);padding:8px 7px;flex:1 0 auto;min-height:41px}
+.esferas .valor-saldo{margin:14px 0 12px;gap:6px 13px}
+.amevuri-home .esferas .home-product-details .saldo-estoque{font-size:12px}
+.esferas .home-product-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+.esferas .home-product-actions>*{font-size:10px;letter-spacing:.035em;padding:10px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+.esferas *,.esferas *:before,.esferas *:after{transition:none!important;transform:none!important}
+.esferas .escolher-ritual button[aria-pressed=false]:after{opacity:0}
+}
+
+@media(min-width:801px){
+.esferas .home-product-stage{min-height:clamp(475px,38vw,518px)}
+.amevuri-home .esferas .home-product-picture{height:0;flex:1 1 0;min-height:295px}
+}
+.esferas [data-esfera][aria-pressed=true] .cristal:after{border-color:#8d662b;box-shadow:0 0 0 1.5px #fffaf1 inset,0 0 0 2px #ddc28c55}
+@media (prefers-reduced-motion:no-preference){
+.esferas [data-esfera][aria-pressed=true] .cristal{transform:translateY(-2px) scale(1.06)}
+}
+.esferas [data-esfera="FLOR"]{ --tinta:#f9e5ef;--arte:url("/assets/colecoes/nomes-amevuri.webp");--ratio:557 / 277;--larg:367.684022%;--eixo:50.100604% 43.703704% }
+.esferas [data-esfera="LUZ"]{ --tinta:#fff2bd;--arte:url("/assets/colecoes/nomes-amevuri.webp");--ratio:489 / 237;--larg:418.813906%;--eixo:93.649775% 44.943820% }
+.esferas [data-esfera="PAUSA"]{ --tinta:#e1eccf;--arte:url("/assets/colecoes/nome-pausa.webp");--ratio:102 / 35;--larg:117.647059%;--eixo:38.888889% 14.814815% }
+.esferas [data-esfera="RAIZ"]{ --tinta:#f5dfcd;--arte:url("/assets/colecoes/nomes-amevuri.webp");--ratio:538 / 246;--larg:380.669145%;--eixo:5.562914% 42.889908% }
+.esferas .jardim{padding:12px 13px 27px;container-type:inline-size}
+.esferas .escolher-aroma{width:min(100%,484px);--diam:min(19.5cqw,94px)}
+.esferas .escolher-aroma:before{top:50%}
+.esferas .escolher-aroma [data-esfera]{padding:0;display:grid;place-items:center;min-width:0;gap:0}
+.esferas .escolher-aroma .cristal{position:relative;isolation:isolate;display:grid;place-items:center;background:var(--tinta);box-shadow:0 7px 9px -4px #6f461a50,0 0 0 .8px #ad915e88,inset 0 -2px 5px #62431830}
+.esferas .escolher-aroma .cristal>img{position:absolute;inset:0;filter:saturate(.94);opacity:.82;mask-image:radial-gradient(ellipse 58% 30% at center,#0000 40%,#0001 66%,#0004 82%,#0009 124%,#000c 162%,#0008 180%)}
+.esferas .escolher-aroma .cristal:before{z-index:2;background:radial-gradient(ellipse 28% 11% at 37% 12%,#fffe,transparent 87%),radial-gradient(ellipse 40% 9% at 54% 94%,#fff8dcbd,transparent),radial-gradient(circle at 50% 48%,#fff0 54%,#fff2 59%,#fff4 63%,#7f592c40 72%);box-shadow:inset 1px 2px 3px #fff9efdf,inset -2px -4px 5px #7d512738,inset 1px 1px 1px #fffffff0}
+.esferas .cristal .assinatura{display:block;position:relative;z-index:1;width:80%;aspect-ratio:var(--ratio);background-image:var(--arte);background-repeat:no-repeat;background-size:var(--larg) auto;background-position:var(--eixo);mix-blend-mode:multiply;filter:contrast(1.16) brightness(.86) saturate(.92);pointer-events:none}
+.esferas [data-esfera="PAUSA"] .assinatura{width:83%;filter:contrast(1.34) saturate(1.1)}
+.esferas [data-esfera="PAUSA"] .assinatura:after{content:'';position:absolute;inset:0;background:inherit;mix-blend-mode:multiply}
+.esferas [data-esfera="LUZ"] .assinatura{width:71%}
+.esferas [data-esfera="RAIZ"] .assinatura{width:74%}
+.esferas .escolher-aroma [data-esfera][aria-pressed=true] .cristal:after{inset:-5px;border:1.5px solid #936b26;box-shadow:0 0 0 2px #fffcf6 inset,0 0 0 1px #ebd09b8a}
+.esferas .nome-contraste{display:none}
+@media(max-width:800px){
+.esferas .jardim{padding:12px 6px 19px}
+.esferas .escolher-aroma{width:min(100%,395px);--diam:min(20.1cqw,78px)}
+.esferas .escolher-aroma [data-esfera][aria-pressed=true] .cristal:after{inset:-4px}
+}
+@supports not (width: 1cqw){
+.esferas .escolher-aroma{--diam:clamp(52px,7.2vw,86px)}
+@media(max-width:800px){.esferas .escolher-aroma{--diam:clamp(50px,16vw,73px)}}
+}
+@media(forced-colors:active){
+.esferas .cristal .assinatura,.esferas .escolher-aroma .cristal>img{display:none}
+.esferas .nome-contraste{display:block;position:absolute;font-size:14px;inset:auto;color:ButtonText}
+.esferas [data-esfera] .cristal{border:1px solid ButtonText}
+.esferas [data-esfera][aria-pressed=true] .cristal{outline:3px solid Highlight;outline-offset:2px}
 }

@@ -1,0 +1,116 @@
+html{scroll-padding-top:84px}
+.universo.abertura{position:relative;isolation:isolate;width:100%;max-width:none;min-height:clamp(525px,43.3vw,820px);padding:4vw max(6vw,calc((100vw - 1180px)/2));background:#11291f;color:#fff9ed;grid-template-columns:56% auto}
+#universo13,.universo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:71% center;z-index:-2}
+.universo:after{content:"";background:linear-gradient(90deg,#081b15cc,transparent 63%);z-index:-1}
+.universo h1,.universo h1 em,.universo .escolhas a,.universo .convite .desc,#rituais h2,#rituais em{color:#fff9ed}
+.universo .linha,#rituais .linha{color:#eed5a1}
+.universo .escolhas a:first-child,.fichaAdd{background:#f0d6a0;color:#102e25}
+.universo .escolhas a:hover{color:#fff;background:#235446}
+.universo .escolhas a{border-color:#fff9ed90}
+#heroSwitch,#pause{position:absolute;bottom:20px;right:22px;z-index:5;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#082a2480;border:1px solid #fff8;color:white;cursor:pointer}
+#heroSwitch svg,#pause svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.vitrine h2,.presente h2,#rituais h2{font:500 clamp(43px,4.65vw,77px)/1.02 var(--titulo);letter-spacing:-.047em;margin:20px 0}
+.vitrine h2 em,.presente h2 em,#rituais h2 em{font:italic 500 1em/1 var(--titulo)}
+.presente,#rituais{display:grid;grid-template-columns:42% 58%;align-items:center}
+.presente{background:#f3ecdf;color:#133d31}
+.presente>img{width:100%;height:100%;max-height:600px;object-fit:cover}
+.presente>div{padding:5vw 7vw}
+.presente p:not(.linha),.introR p:not(.linha){font:400 16px/1.65 var(--texto);max-width:45ch}
+.presente p.b2b{font-size:13px;margin-top:24px}
+#rituais{background:#082d27;color:#fff8ec;padding:3vw 0}
+.introR{padding:3vw 2vw 3vw 6vw}
+.introR a{display:inline-block;margin-top:24px;border-bottom:1px solid #edcd94;color:#edcd94;padding-bottom:6px}
+.mundo{min-width:0}
+#scene{position:relative;isolation:isolate;overflow:hidden;height:max(39vw,388px);user-select:none;touch-action:pan-y pinch-zoom}
+#lagoon,#sea,.shade,#orbit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#reedMist{position:absolute;top:0;left:50%;transform:translateX(-50%);height:13.60255%;width:auto;max-width:none;mix-blend-mode:screen;z-index:1;pointer-events:none}
+#scene.still #reedMist{visibility:hidden}
+.shade{background:linear-gradient(transparent 78%,#082d27),linear-gradient(90deg,#082d27,transparent 14%)}
+#orbit{z-index:3}
+.bola{position:absolute;pointer-events:auto;color:#fff;cursor:pointer;transform:translate(-50%,-50%);background:none;border:0;padding:0;width:clamp(60px,6vw,96px);aspect-ratio:1;border-radius:50%}
+.bola img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fbfaf6;display:block;transition:transform .3s;border:3px solid #ffffffaa;box-shadow:0 0 20px #c7ffff66}
+.bola:hover img,.bola:focus-visible img{transform:scale(1.08)}
+.bola span{position:absolute;left:50%;transform:translateX(-50%);top:105%;white-space:nowrap;font:500 12px/1.3 var(--texto);background:#051e1cdc;padding:4px 7px;border-radius:14px}
+#scene .tip{position:absolute;bottom:12px;text-align:center;width:100%;font-size:12px}
+#filtroR,.variantes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:12px 0}
+#filtroR button,.variantes button{background:transparent;font:500 13px var(--texto);color:inherit;border:1px solid #998a6b99;padding:10px 16px;border-radius:30px;cursor:pointer}
+#filtroR button[aria-pressed=true],.variantes button[aria-pressed=true]{background:#f0d6a0;color:#12382e}
+#ficha{width:min(880px,94vw);border:0;border-radius:18px;background:#fcfaf2;color:#12382e;margin:auto;padding:0;max-height:92dvh;overscroll-behavior:contain;overflow:auto}
+#ficha::backdrop{background:#001c19cc;backdrop-filter:blur(6px)}
+body:has(#ficha[open]){overflow:hidden}
+#fecharR{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:9;background:#12382e;color:white;border:0;border-radius:50%;width:42px;height:42px;font:24px Arial;cursor:pointer}
+#ficha article{display:grid;grid-template-columns:45% 55%}
+.visualR{background:#f4f1e8;display:grid;align-content:center;text-align:center;font-size:12px}
+.visualR img,.visualR video{width:100%;height:min(390px,46vh);object-fit:contain}
+.visualR button{background:none;color:inherit;text-decoration:underline;cursor:pointer;padding:12px;border:none}
+.textoR{padding:46px 28px 30px}
+.textoR h2{font:500 39px/1 var(--titulo);margin:12px 0}
+.textoR p{font-size:15px;line-height:1.55}
+.variantes{justify-content:start}
+.variantes button{padding:9px 12px}
+.fichaAdd{display:block;width:100%;padding:16px;border:none;background:#12382e;color:white;cursor:pointer;font-size:15px;margin:10px 0 18px}
+.textoR a{font-size:14px;text-decoration:underline;display:block;margin-top:12px}
+@media(max-width:900px){#rituais,.presente{grid-template-columns:1fr}.introR{padding:34px 6vw}.presente>img{height:320px}.universo.abertura{padding:5vw;grid-template-columns:62% auto}.universo h1{font-size:5.8vw}#scene{height:80vw}.bola{width:13vw}.shade{background:linear-gradient(transparent 77%,#082d27)}}
+@media(max-width:700px){.universo.abertura{display:block;padding:74vw 6vw 32px;background:#102a21}.universo #universo13,.universo:after{height:82vw;object-position:83% center}.universo:after{background:linear-gradient(transparent 60%,#102a21)}#heroSwitch{top:12px;right:12px}.universo h1{font-size:10.6vw}.universo .escolhas{gap:14px}.universo .escolhas a{font-size:12px}.universo .escolhas a:first-child{padding:15px 11px;font-size:10px}.vitrine h2,.presente h2,#rituais h2{font-size:11vw}.presente>div{padding:30px 6vw}#scene{height:max(335px,98vw)}.bola{width:max(44px,13vw)}#pause{bottom:3px;right:5px}#ficha article{display:block}.visualR img,.visualR video{height:28dvh}.textoR{padding:20px}.textoR h2{font-size:32px}#filtroR button{padding:10px 13px}}
+.bola[data-cat="5"] img{object-fit:contain;padding:10%;background:#fbf9ed}
+@media(max-width:900px){#rituais{padding-bottom:30px}#rituais .introR p:not(.linha){font-size:15px}}
+.visualR{padding-bottom:12px}
+#rituais button:focus-visible,#ficha button:focus-visible{outline:3px solid #ce9950;outline-offset:2px}
+
+#ficha .visualR{padding:0;background:#faf6ef}
+#ficha .visualR img{display:block}
+#ficha .midia{display:grid;place-items:center}
+#ficha .textoR h2{padding-right:10px}
+#ficha .textoR small{display:inline-block;padding-right:18px}
+#ficha .variantes button{min-height:39px}
+#ficha .textoR a{line-height:1.3}
+#ficha .textoR .fichaAdd{font-size:16px}
+@media(max-width:700px){#ficha .textoR{padding:16px 19px 24px}#ficha .textoR h2{font-size:29px}#ficha .variantes{gap:5px}#ficha .variantes button{padding-inline:10px}#ficha .visualR img{height:min(29dvh,270px)}}
+
+#rituais{--deep:#082d27;--champagne:#e5c58c;--mist:#f3dfb8;align-items:stretch;background:var(--deep);padding:0;isolation:isolate}
+#rituais .introR{align-self:center}
+#rituais .introR h2 em{display:block}
+#rituais .introR a:hover{color:#fff}
+#rituais .varetas{position:absolute;top:8.501594%;height:32.306057%;width:auto;aspect-ratio:380/304;max-width:none;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none}
+#rituais .right13{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:center;background:var(--deep)}
+#rituais #scene{height:37vw;min-height:356px;width:100%;cursor:grab;background:var(--deep)}
+#rituais #scene:active{cursor:grabbing}
+#rituais .shade{z-index:2;background:linear-gradient(transparent 78%,#082d27),linear-gradient(90deg,#082d27,transparent 14%)}
+#rituais #orbit{z-index:6}
+#rituais #scene #reedMist{z-index:7}
+#rituais #pause{bottom:3%;right:4%;width:42px;height:42px;z-index:5}
+#rituais .ball{position:absolute;top:0;left:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;outline-offset:4px;will-change:transform;touch-action:pan-y pinch-zoom;color:#faf7ef;cursor:pointer;background:none;line-height:normal;border:0;padding:0;margin:0;border-radius:50%;font:normal 14px Arial,sans-serif;aspect-ratio:1;transition:none}
+#rituais .glass{position:relative;display:block;flex-shrink:0;width:100%;aspect-ratio:1;border-radius:50%;background:linear-gradient(155deg,#7dc3cd55 5%,#003645b5 40%,#68a2a8b0 75%,#073d41ab);box-shadow:0 12px 23px #00171e66,inset 2px 2px 5px #cffcffa8,inset -3px -5px 12px #aee8f98a,0 0 16px #7bd9e245;overflow:hidden;transition:scale .35s}
+#rituais .glass img{position:absolute;inset:7%;width:86%;height:86%;border-radius:50%;object-fit:cover;filter:saturate(.88);mask-image:radial-gradient(#000 45%,#000c 59%,transparent 72%);transition:transform .55s}
+#rituais .glass:after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse 6% 3% at 25% 14%,#fff,transparent),radial-gradient(ellipse 18% 6% at 38% 10%,#ffffffc2,transparent),radial-gradient(ellipse 16% 5% at 60% 92%,#fff9,transparent),radial-gradient(circle at 50% 49%,transparent 46%,#04567040 55%,#87e7ed42 62%,#0018215e 66%,#d1fffede 70%,transparent 71%);box-shadow:inset 0 0 2px 1px #fff9;pointer-events:none}
+#rituais .ball b,#rituais .hint{position:absolute;top:calc(100% + 4px);font:500 clamp(12px,.83vw,15px)/1.2 Arial;white-space:nowrap;padding:5px 11px;border-radius:32px;background:#00191edf;color:#fff;box-shadow:0 2px 10px #00191933;letter-spacing:normal;text-transform:none}
+#rituais .hint{display:none;left:50%;z-index:21;text-align:center;border:1px solid #88e4d960;border-radius:16px;width:clamp(204px,15vw,244px);white-space:normal;padding:14px;background:#021c23fa;line-height:1.45;font:500 15px/1.4 Arial,sans-serif;box-shadow:0 10px 32px #00151ba0}
+#rituais .hint:before{content:'';position:absolute;top:calc(0px - var(--passagem));height:var(--passagem);left:10%;right:10%}
+#rituais .hint.acima:before{top:100%}
+#rituais .hint.lateral:before{top:16%;height:68%;width:var(--passagem);left:100%;right:auto}
+#rituais .hint.lateral.paraDireita:before{left:auto;right:100%}
+#rituais .hint em{display:block;font:400 clamp(13px,.9vw,16px)/1.4 monospace;color:var(--mist);margin-top:6px}
+#rituais .ball.focus{z-index:23!important}
+#rituais .focus .hint{display:block}
+#rituais .focus b{visibility:hidden}
+#rituais .focus .glass{scale:1.14}
+#rituais .focus img{transform:scale(1.15)}
+#rituais .glass video{position:absolute;inset:5%;width:90%;height:90%;border-radius:50%;object-fit:cover;opacity:0;transition:opacity .32s;pointer-events:none}
+#rituais #scene .tip{font:400 clamp(12px,.83vw,15px) Arial;bottom:3%;color:#f9f1df;z-index:4;white-space:nowrap;pointer-events:none;text-shadow:0 1px 6px black}
+#rituais .filmPicker{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;padding:10px 0 19px;position:relative;z-index:2}
+#rituais .filmPicker span{font:400 clamp(12px,.84vw,15px) Arial;color:#d5e7e5}
+#rituais #filmScents{display:flex;gap:4px;padding:4px;border:1px solid #b1e3dd55;border-radius:50px;background:#0b3134}
+#rituais #filmScents button{cursor:pointer;color:inherit;background:none;font:500 clamp(15px,1vw,17px) Arial,sans-serif;min-height:40px;padding:8px 20px;border:0;border-radius:40px}
+#rituais #filmScents button:hover{background:#235052}
+#rituais #filmScents button[aria-pressed=true]{background:var(--champagne);color:var(--deep)}
+#rituais .toqueR{display:none}
+#ficha .visualR button[data-exibir]{font:500 14px var(--texto);text-decoration:none;min-height:44px;border-bottom:2px solid transparent;cursor:pointer}
+#ficha .visualR button[data-exibir][aria-pressed=true]{border-color:#ae8243;color:#143e2c}
+#ficha .midia span{padding:5px 10px}
+#ficha .midia video{background:#071b19;display:block}
+@media(max-width:1080px){#rituais .filmPicker span{display:none}}
+@media(hover:none){#rituais .toqueR{display:inline}#rituais .mouseR{display:none}}
+@media(max-width:900px){#rituais{display:flex;flex-direction:column}#rituais .right13{order:-1}#rituais .shade{background:linear-gradient(transparent 78%,#082d27)}#rituais #scene{min-height:0;height:min(88vw,560px)}#rituais .filmPicker{padding:4px 0}#rituais .introR{padding:27px 6vw 38px;width:100%;text-align:center}#rituais .introR .linha{justify-content:center}#rituais .introR h2{font-size:clamp(33px,10vw,62px);margin:14px auto}#rituais .introR p:not(.linha){margin:auto}#rituais .introR a{margin-top:18px}#rituais .ball b{font-size:12px;padding:5px 9px;top:calc(100% + 4px)}}
+@media(max-width:650px){#rituais .ball b{font-size:11px;padding:5px 7px}#rituais .hint{width:155px;font-size:13px;padding:8px}#rituais .hint em{font-size:12px}#rituais #scene .tip{font-size:11px;bottom:4%;width:auto;left:5%}#rituais #scene{height:max(91vw,325px)}#rituais #pause{width:38px;height:38px;right:10px;bottom:6px}#rituais #filmScents button{min-height:39px;font-size:14px;padding:8px 15px}#rituais #scene .mouseR{display:none}#rituais #scene .toqueR{display:inline}}
+@media(max-width:700px){#ficha .midia video{height:min(29dvh,270px)}}
+@media(prefers-reduced-motion:reduce){#rituais .ball *{transition:none!important}}

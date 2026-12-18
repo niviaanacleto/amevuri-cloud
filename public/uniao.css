@@ -1,0 +1,77 @@
+.mini-sacola{display:block;float:left;width:54px!important;height:66px!important;object-fit:contain;margin:0 12px 8px 0;background:#faf8f2;border-radius:6px}
+.site-header .sacola-rapida{display:none}
+#presentes.presente{grid-template-columns:50% 50%;overflow:hidden}
+#presentes.presente>img{display:block;height:100%;max-height:none;min-height:0;object-fit:cover;object-position:38% 33%}
+#presentes.presente>div{padding:clamp(38px,4.2vw,85px) clamp(36px,5.5vw,125px)}
+#studio aside>img{object-position:38% 33%}
+#studio aside{background:#f2e8d8;min-width:0}
+#studio aside:has(#sample:not(:empty)){display:flex;flex-direction:column;justify-content:center;gap:0;overflow:hidden}
+#studio aside:has(#sample:not(:empty)) img{position:static;width:100%;height:auto;aspect-ratio:4/3}
+#studio aside:has(#sample:not(:empty))>span{display:none}
+#studio #sample:not(:empty){position:relative;inset:auto;margin:-5% auto 9%;width:76%}
+#ritual-6 #legenda-frasco[hidden]{display:none!important}
+body:has(dialog[open]) .whatsapp,body.cart-open .whatsapp,body:has(.menu-btn[aria-expanded=true]) .whatsapp{visibility:hidden}
+@media(max-width:900px){
+ #presentes.presente{grid-template-columns:1fr}
+ #presentes.presente>img{height:auto;aspect-ratio:4/3}
+ #presentes.presente>div{padding:34px 6vw 42px}
+}
+@media(max-width:800px){
+ #studio:not(.inProgress) aside{height:auto!important;min-height:0}
+ #studio:not(.inProgress) aside>img{display:block;position:static;height:auto;aspect-ratio:4/3}
+ #studio:has(#talk:not([hidden])) aside>img{height:clamp(176px,56vw,345px);object-position:40% 33%}
+ #studio aside>span{font-size:10px;bottom:6px;left:8px}
+}
+@media(max-width:760px){
+ .amevuri-home .mobile-conversion{padding-right:62px}
+ .amevuri-home .amevuri-whatsapp{display:grid!important;position:fixed;right:8px!important;bottom:8px!important;width:48px;height:48px;place-items:center;z-index:75!important}
+ .amevuri-home .amevuri-whatsapp img{width:39px;height:39px}
+ .amevuri-home .mobile-conversion a{letter-spacing:.06em;font-size:10px}
+}
+.cart-item-copy:has(.mini-sacola){display:grid;grid-template-columns:55px minmax(0,1fr);gap:4px 12px;align-content:start}
+.cart-item-copy:has(.mini-sacola)>*{grid-column:2}
+.cart-item-copy:has(.mini-sacola)>.mini-sacola{grid-column:1;grid-row:1/4;margin:0}
+.cart-item-copy:has(.mini-sacola)>:nth-child(n+5){grid-column:1/-1}
+@media(max-width:900px){
+ .site-header .sacola-rapida{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;font:500 12px/1 Arial,sans-serif;letter-spacing:.06em;color:#173e31;cursor:pointer;min-height:44px;margin:0 5px 0 auto;padding:0 7px;border:none}
+ .sacola-rapida [data-cart-count]{background:#184235;color:#fff;border-radius:20px;display:grid;place-content:center;min-width:21px;height:21px;letter-spacing:0}
+ .site-header .menu-btn{margin-left:0}
+ .site-header .nav .cart-nav-btn{display:none}
+}
+@media(min-width:701px) and (max-width:900px){
+ .universo .convite>p:not(.linha){max-width:36ch}
+ .universo .convite{text-shadow:0 1px 9px #001509ab}
+}
+@media(max-width:520px){
+ .cart-item:has(.mini-sacola){display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ .cart-item:has(.mini-sacola) .cart-item-copy{width:100%}
+}
+.oferta-extra{display:block;border:1px solid #386253;background:#f2f5eb;color:#12382e;cursor:pointer;min-height:48px;padding:12px 14px;width:100%;font:500 15px/1.45 Arial,sans-serif;margin:0 0 15px}
+.oferta-extra:hover:not(:disabled){background:#deead6}
+.oferta-extra[hidden],.nota-vidro[hidden],.incluidosR[hidden]{display:none!important}
+.oferta-extra:disabled{opacity:.64;cursor:default}
+#ficha .estoqueR,#ficha .incluidosR{display:block;font:400 14px/1.45 Arial,sans-serif;color:#224c3e;margin-top:12px}
+#ficha .incluidosR{background:#f1ecdf;padding:10px 14px}
+#ficha .incluidosR p{font:inherit;margin:0}
+#ficha .fichaAdd{margin-bottom:10px}
+#ficha #fecharR{z-index:4}
+#rituais .right13{min-width:0}
+#rituais .hint em{font-family:Arial,sans-serif;letter-spacing:0}
+#rituais .glass img.foto-fixa{background:#faf8f1;object-fit:cover}
+#rituais #filmScents{max-width:100%;gap:2px}
+#rituais #filmScents button{padding-inline:clamp(10px,1.25vw,19px)}
+@media(max-width:700px){
+ #rituais #filmScents{gap:0}
+ #rituais #filmScents button{min-height:42px;padding-inline:clamp(6px,2.5vw,16px);font-size:clamp(13px,3.7vw,15px)}
+}
+#revisao textarea{display:block;width:100%;padding:12px;background:#fffdf8;color:#183e32;resize:vertical;font:400 16px/1.45 Arial,sans-serif;border:1px solid #c9c3a7}
+#revisao label{display:block;margin:18px 0 8px}
+#revisao summary{cursor:pointer}
+body:has(#ficha[open]) .mobile-conversion,body.cart-open .mobile-conversion{visibility:hidden}
+@media(max-width:700px){
+ #rituais .right13{width:100%}
+ #ficha .variantes button{min-height:42px}
+ #ficha .textoR{min-width:0}
+ #ficha .midia img{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

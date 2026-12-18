@@ -1,46 +1,104 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>As quatro coleções · AMEVURI</title><style>@font-face{font-family:Cormorant;font-weight:300 700;font-style:normal;font-display:swap;src:url('assets/colecoes/1c442afa6460ffd3.ttf') format('truetype')}@font-face{font-family:Cormorant;font-weight:300 700;font-style:italic;font-display:swap;src:url('assets/colecoes/83936326253e61ab.ttf') format('truetype')}@font-face{font-family:Inter;font-weight:400;font-style:normal;font-display:swap;src:url('assets/colecoes/3127f0b873387ee3.ttf') format('truetype')}
-.janela-arte{overflow:hidden;position:relative;isolation:isolate;display:block;width:94%;margin:0 auto}
-.janela-arte .tira-original{display:block;position:absolute;width:var(--tira);height:auto;max-width:none;left:var(--ini);top:0}
-.card:first-child .janela-arte{clip-path:inset(1.5% 0 3.5%)}
-.card:nth-child(2) .janela-arte,#arte-picolo .janela-arte{clip-path:inset(0 0 1%)}
-.card:last-child .janela-arte{clip-path:inset(1% 0 0)}
-
- *{box-sizing:border-box}body{margin:0;background:#fcfaf4;color:#123d30;font:400 15px/1.55 Inter,Arial,sans-serif}
- h1,h2,p,figure{margin:0}header,main,footer{width:min(1090px,90%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:26px 0;gap:22px}
- header{border-bottom:1px solid #ccd5ca}header .marca{width:155px;height:auto}header span,small,footer{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#755320}
- header span{text-align:right}
- h1,h2,em{font:500  clamp(42px,6vw,72px)/1.06 Cormorant,Georgia,serif;letter-spacing:-.035em}h1{margin:48px 0 12px}h2{font-size:clamp(30px,3vw,38px);margin:6px 0}
- em{font-size:24px;font-style:italic;letter-spacing:-.02em}main>p{max-width:740px;color:#445b51}
- .colecoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 30px;margin:40px 0 64px}
- .card{min-width:0}figure{display:grid;place-items:center;padding:18px 0;aspect-ratio:2.15/1;margin-bottom:20px}
- .janela-arte{width:84%}footer{border-top:1px solid #ccd5ca;color:#485d52}
- details{border-top:1px solid #ccd5ca;padding:16px 0 24px}summary{cursor:pointer;padding:8px 0;font-size:17px}summary:focus-visible{outline:2px solid #946821}
- details article{padding:24px 0;border-bottom:1px solid #deded1;display:grid;grid-template-columns:1fr minmax(0,625px);gap:22px;align-items:center}
- .rotulo-inteiro{max-width:100%;height:auto;display:block}details article p{font:500 24px/1.2 Cormorant,Georgia,serif}details .arte{overflow:auto}
- details>p{font-size:14px;color:#455951;max-width:68ch;margin:8px 0}
- @media(max-width:790px){.colecoes,details article{grid-template-columns:1fr}.janela-arte{max-width:460px}.marca{max-width:40vw}footer{font-size:10px}details .rotulo-inteiro{max-width:none}header span{font-size:10px}.colecoes{gap:32px}}
- @media print{.colecoes{grid-template-columns:1fr 1fr;gap:24px}figure{print-color-adjust:exact}h1{font-size:40px;margin-top:20px}details{break-before:page}details article{break-inside:avoid;grid-template-columns:1fr;gap:5px}details .rotulo-inteiro{max-width:100%}}
- </style><style>
-a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #95662c;outline-offset:2px}
-header,main,footer{width:min(1260px,91%)}header{padding:13px 0}header .marca{width:132px}
-.topo{display:flex;gap:10px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:28px 0 30px}
-.topo h1,.topo h1 em{font-size:clamp(37px,4.25vw,64px);margin:0;line-height:1.05}
-.topo p{color:#43594f;font-size:14px;max-width:310px}
-.pares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vw;margin-bottom:30px}
-.par{min-width:0;text-align:center;display:grid;grid-template-rows:auto 1fr 1fr;align-items:stretch;background:white}
-.colecao{background:var(--shade);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:17px 4px 18px;border-top:1px solid #845a232e}
-.par:nth-child(1){--shade:#f9e4f1}.par:nth-child(2){--shade:#fcf1be}.par:nth-child(3){--shade:#e7f0d9}.par:nth-child(4){--shade:#f9ede4}
-.colecao small{font-size:10px;letter-spacing:.18em}.colecao em{font-size:clamp(18px,1.55vw,23px)}
-.colecao h2{font-size:clamp(23px,2.08vw,31px);font-weight:600;letter-spacing:-.045em;line-height:1.12;margin:4px 0 6px}
-.item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0 12px;border-bottom:1px solid #16382e26}
-.item img{display:block;width:min(100%,max(194px,26vh));height:auto;aspect-ratio:1;object-fit:contain;transition:transform 230ms ease}
-.item>span{font-size:13px;padding:4px 10px;line-height:1.5;letter-spacing:.035em}
-.item span span{font-size:14px;margin-left:6px;color:#75511a}
-a:hover h2,.item:hover>span,footer a:hover{text-decoration:underline;text-underline-offset:4px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.item:hover img{transform:scale(1.03)}}
-@media(max-width:1050px){.pares{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 16px}.par{grid-template-columns:repeat(2,1fr);grid-template-rows:auto 1fr}.colecao{grid-column:1/-1}.colecao h2{font-size:27px}.item img{width:100%}.item>span{font-size:12px;padding:6px 2px}.item span span{margin-left:2px}.topo p{max-width:none}.topo{display:block}.topo p{margin-top:10px}}
-@media(max-width:700px){.pares{grid-template-columns:1fr}.topo{margin:24px 0}.topo h1 em{white-space:nowrap}.colecao h2{font-size:29px}.colecao em{font-size:21px}.item>span{font-size:13px}.item{padding-bottom:6px}header .marca{width:110px}header span{font-size:9px}header,main,footer{width:91%}footer{font-size:10px;gap:10px}}
-@media(max-width:365px){.item>span{font-size:11px}}
-</style><link rel="icon" href="/assets/colecoes/a3b9f287a37fbfdc.png"><link rel="stylesheet" href="/vitrine.css"><link rel="canonical" href="https://amevuri.com.br/quatro-aromas"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="AMEVURI"><meta property="og:title" content="As quatro coleções · AMEVURI"><meta property="og:description" content="As quatro coleções · AMEVURI"><meta property="og:url" content="https://amevuri.com.br/quatro-aromas"><meta property="og:image" content="https://amevuri.com.br/assets/colecoes/vela-pausa.png"></head><body class="comparison"><header><img class="marca" src="/assets/colecoes/a3b9f287a37fbfdc.png" width="1774" height="887" alt="AMEVURI"><a class="retorno" href="/">← Início da loja</a></header><main><div class="topo"><h1>Quatro aromas, <em>dois rituais.</em></h1><p>Escolha a vela ou o difusor para conhecer a fragrância.</p></div><section class="pares" aria-label="Velas de 100 g e difusores Picolo de 100 mL"><article class="par"><a class="colecao" href="/sakura-musk"><small>FLOR</small><h2>Sakura &amp; Musk</h2><em>Delicadeza que permanece.</em></a><a class="item" href="/sakura-musk#ritual-1"><img src="/assets/colecoes/vela-flor.png" alt="Vela de Árvore de Sakura &amp; Musk · 100 g em copo patê com tampa de madeira clara." width="1254" height="1254" class="photo vela-pate"><span>Vela · 100 g <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 50,00</b></span></a><a class="item" href="/sakura-musk#ritual-6"><img src="/assets/colecoes/picolo-flor.png" alt="Picolo · Árvore de Sakura &amp; Musk · Difusor de 100 mL em vidro transparente com tampa dourada." width="1254" height="1254" class="photo picolo"><span>Picolo · 100 mL <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 80,00</b></span></a></article><article class="par"><a class="colecao" href="/limao-siciliano-hortela"><small>LUZ</small><h2>Limão Siciliano &amp; Hortelã</h2><em>Frescor que ilumina.</em></a><a class="item" href="/limao-siciliano-hortela#ritual-1"><img src="/assets/colecoes/vela-luz.png" alt="Vela de Limão Siciliano &amp; Hortelã · 100 g em copo patê com tampa de madeira clara." width="1254" height="1254" class="photo vela-pate"><span>Vela · 100 g <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 50,00</b></span></a><a class="item" href="/limao-siciliano-hortela#ritual-6"><img src="/assets/colecoes/picolo-luz.png" alt="Picolo · Limão Siciliano &amp; Hortelã · Difusor de 100 mL em vidro transparente com tampa dourada." width="1254" height="1254" class="photo picolo"><span>Picolo · 100 mL <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 80,00</b></span></a></article><article class="par"><a class="colecao" href="/green-tea"><small>PAUSA</small><h2>Green Tea</h2><em>Leveza para o agora.</em></a><a class="item" href="/green-tea#ritual-1"><img src="/assets/colecoes/vela-pausa.png" alt="Vela de Green Tea · 100 g em copo patê com tampa de madeira clara." width="1254" height="1254" class="photo vela-pate"><span>Vela · 100 g <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 50,00</b></span></a><a class="item" href="/green-tea#ritual-6"><img src="/assets/colecoes/picolo-pausa.png" alt="Picolo · Green Tea · Difusor de 100 mL em vidro transparente com tampa dourada." width="1254" height="1254" class="photo picolo"><span>Picolo · 100 mL <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 80,00</b></span></a></article><article class="par"><a class="colecao" href="/cumaru-sandalo"><small>RAIZ</small><h2>Cumaru &amp; Sândalo</h2><em>Profundidade que acolhe.</em></a><a class="item" href="/cumaru-sandalo#ritual-1"><img src="/assets/colecoes/vela-raiz.png" alt="Vela de Cumaru &amp; Sândalo · 100 g em copo patê com tampa de madeira clara." width="1254" height="1254" class="photo vela-pate"><span>Vela · 100 g <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 50,00</b></span></a><a class="item" href="/cumaru-sandalo#ritual-6"><img src="/assets/colecoes/picolo-raiz.png" alt="Picolo · Cumaru &amp; Sândalo · Difusor de 100 mL em vidro transparente com tampa dourada." width="1254" height="1254" class="photo picolo"><span>Picolo · 100 mL <span aria-hidden="true">↗</span><b style="font-weight:500;display:block;font-size:14px;margin-top:3px">R$ 80,00</b></span></a></article></section></main>
- <footer><span>AMEVURI</span><a href="/colecao?categoria=difusor#produtos">Ver difusores e varetas →</a></footer><script src="/vitrine.js"></script></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>As quatro coleções · AMEVURI</title><link rel="icon" href="/assets/colecoes/a3b9f287a37fbfdc.png"><link rel="stylesheet" href="/vitrine.css"><link rel="canonical" href="https://amevuri.com.br/quatro-aromas"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="AMEVURI"><meta property="og:title" content="As quatro coleções · AMEVURI"><meta property="og:description" content="Compare Flor, Luz, Pausa e Raiz em vela, difusor de varetas, Home Parfum e Wax Melts."><meta property="og:url" content="https://amevuri.com.br/quatro-aromas"><meta property="og:image" content="https://amevuri.com.br/assets/colecoes/vela-pausa.png"><link rel="stylesheet" href="/comparar.css"><link rel="stylesheet" href="/letterings.css"><link rel="stylesheet" href="/descobrir.css"></head>
+<body class="comparison">
+<header>
+ <a class="marca" href="/"><img src="/assets/colecoes/a3b9f287a37fbfdc.png" width="132" height="66" alt="AMEVURI"></a>
+ <a href="/#aromas">← Voltar à loja</a>
+</header>
+<main>
+ <div class="topo">
+  <p class="linha">Coleções AMEVURI</p>
+  <h1>Quatro aromas. <em>Quatro formas de sentir.</em></h1>
+  <p>Flor, Luz, Pausa e Raiz. Em cada coleção, um mesmo perfume ganha quatro interpretações.</p>
+ </div>
+ <nav class="atalhos" aria-label="Ir à coleção"><a href="#flor" style="--tom:#f9e4f1"><span class="grafia" data-nome="FLOR">Flor</span></a><a href="#luz" style="--tom:#fcf1be"><span class="grafia" data-nome="LUZ">Luz</span></a><a href="#pausa" style="--tom:#e6efd9"><span class="grafia" data-nome="PAUSA">Pausa</span></a><a href="#raiz" style="--tom:#f8e8db"><span class="grafia" data-nome="RAIZ">Raiz</span></a></nav>
+ <div class="escolha" hidden>
+  <div class="rituais" role="group" aria-label="Comparar por ritual">
+   <button type="button" data-ritual="vela" aria-pressed="true">Vela</button>
+   <button type="button" data-ritual="difusor" aria-pressed="false">Difusor</button>
+   <button type="button" data-ritual="home" aria-pressed="false">Home Parfum</button>
+   <button type="button" data-ritual="wax" aria-pressed="false">Wax Melts</button>
+  </div>
+  <details class="formatos">
+   <summary>Conhecer os formatos de cada coleção</summary>
+   <div class="lista">
+    <div role="group" aria-label="Vela">
+     <strong>Vela</strong>
+     <button type="button" data-tipo="vela" data-sku="vela-@-100" data-destino="#ritual-1" aria-pressed="true">Pote patê 100 g</button>
+     <button type="button" data-tipo="vela" data-sku="vela-@-120" data-destino="#ritual-2" aria-pressed="false">Copo whisky 130 g</button>
+     <button type="button" data-tipo="vela" data-sku="mini-@-20" data-destino="#ritual-5" aria-pressed="false">Miniatura em lata 5 × 1 de 20 g</button>
+    </div>
+    <div role="group" aria-label="Difusor de varetas">
+     <strong>Difusor de varetas</strong>
+     <button type="button" data-tipo="difusor" data-sku="difusor-@-100" data-destino="#ritual-6" aria-pressed="false">Difusor 100 ml</button>
+     <button type="button" data-tipo="difusor" data-sku="difusor-@-150" data-destino="?opcao=1#ritual-6" aria-pressed="false">Difusor 150 ml</button>
+     <button type="button" data-tipo="difusor" data-sku="refil-difusor-@-100" data-destino="#refil-difusor" aria-pressed="false">Refil de difusor 100 ml</button>
+    </div>
+    <div role="group" aria-label="Home Parfum">
+     <strong>Home Parfum</strong>
+     <button type="button" data-tipo="home" data-sku="home-@-250" data-destino="#ritual-3" aria-pressed="false">PET 250 ml</button>
+     <button type="button" data-tipo="home" data-sku="home-@-vidro-250" data-destino="?opcao=1#ritual-3" aria-pressed="false">Vidro 250 ml</button>
+     <button type="button" data-tipo="home" data-sku="refil-home-@-100" data-destino="#refil-home" aria-pressed="false">Refil de Home Parfum 100 ml</button>
+    </div>
+    <div role="group" aria-label="Wax Melts">
+     <strong>Wax Melts</strong>
+     <button type="button" data-tipo="wax" data-sku="wax-@-60" data-destino="#ritual-4" aria-pressed="false">Cera perfumada para derreter no aquecedor</button>
+    </div>
+   </div>
+  </details>
+ </div>
+ <p role="status" class="leitor"></p>
+ <section class="perfumes" aria-label="Comparar coleções">
+ <article class="perfume" id="flor" style="--tom:#f9e4f1" data-codigo="sakura">
+  <a class="essencia" href="/sakura-musk">
+   <h2 class="grafia" data-nome="FLOR">Flor</h2><span>Sakura &amp; Musk</span>
+  </a>
+  <p>Entre a maçã e a laranja doce, a cerejeira floresce. Fica no ar o toque de roupa limpa do musk.</p>
+  <a class="produto" href="/sakura-musk#ritual-1">
+   <img src="/assets/colecoes/tela/vela-flor.webp" alt="Vela em pote patê de 100 g · Flor" width="640" height="640">
+   <span class="compra"><span>Vela</span> <b>R$ 50,00</b> <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="explorar" href="/sakura-musk">Conhecer Flor <span aria-hidden="true">→</span></a>
+ </article>
+ <article class="perfume" id="luz" style="--tom:#fcf1be" data-codigo="luz">
+  <a class="essencia" href="/limao-siciliano-hortela">
+   <h2 class="grafia" data-nome="LUZ">Luz</h2><span>Limão Siciliano &amp; Hortelã</span>
+  </a>
+  <p>A casca do limão siciliano se abre sobre a hortelã. Uma brisa de mar atravessa as folhas.</p>
+  <a class="produto" href="/limao-siciliano-hortela#ritual-1">
+   <img src="/assets/colecoes/tela/vela-luz.webp" alt="Vela em pote patê de 100 g · Luz" width="640" height="640">
+   <span class="compra"><span>Vela</span> <b>R$ 50,00</b> <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="explorar" href="/limao-siciliano-hortela">Conhecer Luz <span aria-hidden="true">→</span></a>
+ </article>
+ <article class="perfume" id="pausa" style="--tom:#e6efd9" data-codigo="pausa">
+  <a class="essencia" href="/green-tea">
+   <h2 class="grafia" data-nome="PAUSA">Pausa</h2><span>Green Tea</span>
+  </a>
+  <p>Do chá verde sobe um perfume de cascas cítricas. A flor de laranjeira se abre devagar, entre notas de íris.</p>
+  <a class="produto" href="/green-tea#ritual-1">
+   <img src="/assets/colecoes/tela/vela-pausa.webp" alt="Vela em pote patê de 100 g · Pausa" width="640" height="640">
+   <span class="compra"><span>Vela</span> <b>R$ 50,00</b> <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="explorar" href="/green-tea">Conhecer Pausa <span aria-hidden="true">→</span></a>
+ </article>
+ <article class="perfume" id="raiz" style="--tom:#f8e8db" data-codigo="cumaru">
+  <a class="essencia" href="/cumaru-sandalo">
+   <h2 class="grafia" data-nome="RAIZ">Raiz</h2><span>Cumaru &amp; Sândalo</span>
+  </a>
+  <p>O cedro lembra a madeira aquecida pelo sol. Aos poucos, o cumaru e o sândalo envolvem a casa.</p>
+  <a class="produto" href="/cumaru-sandalo#ritual-1">
+   <img src="/assets/colecoes/tela/vela-raiz.webp" alt="Vela em pote patê de 100 g · Raiz" width="640" height="640">
+   <span class="compra"><span>Vela</span> <b>R$ 50,00</b> <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="explorar" href="/cumaru-sandalo">Conhecer Raiz <span aria-hidden="true">→</span></a>
+ </article>
+ </section>
+<a class="kd-faixa" href="/kit-descoberta">
+  <img src="/assets/colecoes/tela/kit-descoberta-editorial.webp" loading="lazy" width="1122" height="1402" alt="">
+  <span><small>Kit Descoberta · R$ 25,00</small><strong>Qual aroma tem a cara da sua casa?</strong><span>Uma caixa cartonada com quatro amostras de Home Parfum de 8 ml cada.</span></span>
+  <b>Conhecer o kit →</b></a></main>
+<footer><a href="/#rituais">Explorar rituais →</a><a href="/colecao#produtos">Ver todos os produtos →</a></footer>
+<script src="/commerce.js"></script>
+<script src="/comparar.js"></script>
+</body></html>

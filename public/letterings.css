@@ -1,0 +1,89 @@
+/* Cada janela preserva a proporção e o dourado da assinatura original. */
+.grafia[data-nome] {
+  --fonte:url("/assets/colecoes/658440ad3b2847cb.png");
+  --largura:2172;
+  --altura:724;
+  --escala:1;
+  display:block;
+  aspect-ratio:var(--w) / var(--h);
+  width:calc(var(--medida, 128px) * var(--escala));
+  max-width:100%;
+  overflow:hidden;
+  white-space:nowrap;
+  text-align:left;
+  text-indent:-9999px;
+  background-image:var(--fonte);
+  background-repeat:no-repeat;
+  background-size:calc(100% * var(--largura) / var(--w)) auto;
+  background-position:calc(100% * var(--x) / (var(--largura) - var(--w))) calc(100% * var(--y) / (var(--altura) - var(--h)));
+}
+.grafia[data-nome="FLOR"] { --x:787; --y:186; --w:600; --h:294 }
+.grafia[data-nome="LUZ"] { --x:1540; --y:209; --w:543; --h:259; --escala:.94 }
+.grafia[data-nome="RAIZ"] { --x:84; --y:193; --w:579; --h:274; --escala:.96 }
+.grafia[data-nome="PAUSA"] {
+  --fonte:url("/assets/colecoes/assinatura-pausa.png");
+  --largura:1758;
+  --altura:895;
+  --x:107;
+  --y:49;
+  --w:1498;
+  --h:543;
+  --escala:1.24;
+  clip-path:polygon(0 0,100% 0,100% 94%,45% 94%,45% 100%,37% 100%,37% 94%,0 94%);
+}
+:is(.hero,.product-product-copy) h1 .grafia { --medida:clamp(196px,19vw,265px); margin:20px 0 15px -5px; }
+:is(.hero,.product-product-copy) h1 .grafia[data-nome="PAUSA"] { margin-left:-7px }
+.hero h1+.kind { margin-top:16px }
+.atmos .foto-ambiente { width:min(100%,420px);margin:0 auto;mix-blend-mode:multiply }
+.atmos .foto-ambiente img { display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain }
+.end .nameart.pausa { width:min(400px,97%) }
+#aromas .nome-aroma { top:10%;z-index:1 }
+#aromas .nome-aroma a { display:inline-flex;align-items:center;flex-direction:column;gap:3px;text-decoration:none }
+#aromas .nome-aroma .grafia { --medida:clamp(116px,11vw,152px);margin:0 auto; }
+#aromas .nome-aroma strong { font:italic 500 clamp(19px,1.64vw,26px)/1.1 var(--titulo);letter-spacing:-.03em;margin:0 }
+.comparison .essencia h2.grafia { --medida:clamp(111px,9.6vw,137px);margin:0 auto }
+.comparison .essencia {justify-content:flex-start}
+.comparison .essencia span {margin:auto 0;display:block}
+.comparison .atalhos {display:none}
+@media (max-width:780px) {
+  :is(.hero,.product-product-copy) h1 .grafia { --medida:clamp(155px,46vw,220px);margin-top:14px }
+  .atmos .foto-ambiente {width:min(90%,340px)}
+  .comparison .essencia h2.grafia { --medida:clamp(88px,23vw,123px) }
+  .comparison .atalhos {display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 auto 10px}
+  .comparison .atalhos a {display:grid;place-items:center;min-height:48px;background:var(--tom);padding:7px 0}
+  .comparison .atalhos .grafia { --medida:clamp(46px,14.7vw,80px) }
+  .comparison .perfume {scroll-margin-top:10px}
+  .comparison .perfume:target .essencia {box-shadow:inset 0 2px #947139}
+}
+@media(max-width:540px) {
+  #aromas .nome-aroma .grafia{--medida:26vw}
+  #aromas .nome-aroma strong{font-size:clamp(16px,4.5vw,22px)}
+  #aromas .nome-aroma{top:9%}
+}
+@media(forced-colors:active), print {
+  .grafia[data-nome]{background:none;clip-path:none;text-indent:0;aspect-ratio:auto;width:auto;white-space:normal}
+}
+
+
+.fragrance .scent-path{min-height:46px;gap:clamp(12px,3.5vw,30px);padding-inline:6px}
+.fragrance .scent-path a,.fragrance .scent-path button{display:inline-flex;align-items:center;min-height:44px;gap:5px;padding:0}
+.fragrance .scent-path a:hover,.fragrance .scent-path button:hover{text-decoration:underline;text-underline-offset:4px}
+.fragrance .scent-path .voltar-aroma{color:#ffe6b2;font-weight:500}
+.fragrance .voltar-aroma span{font-size:18px}
+.fragrance .scent-path :focus-visible{outline:2px solid #e7c58b;outline-offset:0}
+#outros-aromas{padding:clamp(45px,5vw,78px) 0;text-align:center}
+#outros-aromas h2{font:500 clamp(34px,3.2vw,51px)/1.12 var(--titulo);margin:0 auto 28px;letter-spacing:-.04em;text-wrap:balance}
+.outras-colecoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,25px);margin-bottom:25px}
+.descobrir-aroma{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:center;justify-items:center;min-width:0;background:var(--tom);padding:32px 8px 24px;border-top:1px solid #84612442;color:#133c2d}
+.descobrir-aroma .grafia{--medida:clamp(112px,11vw,160px)}
+.descobrir-aroma .lema{font:italic 500 clamp(21px,1.85vw,28px)/1.13 var(--titulo);letter-spacing:-.03em;padding:16px 0;text-wrap:balance}
+.descobrir-aroma .destino{font:400 13px/1.45 var(--texto)}
+.descobrir-aroma:is(:hover,:focus-visible) .destino{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:650px){
+ .outras-colecoes{grid-template-columns:1fr}
+ .descobrir-aroma{grid-row:auto;grid-template-columns:40% 1fr;grid-template-rows:auto auto;padding:15px 8px;row-gap:7px}
+ .descobrir-aroma .grafia{--medida:clamp(77px,21vw,111px);grid-row:span 2}
+ .descobrir-aroma .lema{font-size:20px;padding:0}
+ .descobrir-aroma .destino{font-size:12px}
+}
+@media(max-width:360px){.fragrance .scent-path{font-size:12px;gap:10px}}
