@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8"><link rel="icon" type="image/png" sizes="64x64" href="/assets/marca/amevuri-lirio-64.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/marca/amevuri-180.png">
 
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#0f3b2f">
-    <link rel="icon" href="/assets/favicon-amevuri-exact.png" type="image/png">
-    <link rel="apple-touch-icon" href="/assets/favicon-amevuri-exact.png">
+
+
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home-product-carousel.css">
     <link rel="stylesheet" href="/qualified-shopping.css">
     <title>AMEVURI | Perfumaria para o Lar, Velas Botânicas e Design Sensorial</title>
     <meta name="description" content="AMEVURI é perfumaria para o lar, velas botânicas e design sensorial. Descubra fragrâncias e uma curadoria de aromas para transformar a atmosfera da casa.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/assets/colecoes/a3b9f287a37fbfdc.png"><link rel="stylesheet" href="/vitrine.css"><meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="stylesheet" href="/vitrine.css"><meta name="robots" content="index,follow,max-image-preview:large">
 
 
 
@@ -40,7 +40,7 @@
       }
     </script>
   <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="AMEVURI"><meta property="og:title" content="AMEVURI | Perfumaria para o Lar, Velas Botânicas e Design Sensorial"><meta property="og:description" content="AMEVURI é perfumaria para o lar, velas botânicas e design sensorial. Descubra fragrâncias e uma curadoria de aromas para transformar a atmosfera da casa."><meta property="og:url" content="https://amevuri.com.br/"><meta property="og:image" content="https://amevuri.com.br/assets/colecoes/vela-pausa.png"><link rel="stylesheet" href="/universo.css"><link rel="preload" href="/assets/rituais/universo.webp" as="image"><link rel="stylesheet" href="/uniao.css"><link rel="stylesheet" href="/colecoes-abertura.css">
-  <link rel="stylesheet" href="/letterings.css"></head>
+  <link rel="stylesheet" href="/letterings.css"><link rel="stylesheet" href="/cinema.css"></head>
   <body class="amevuri-home">
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header" id="topo">
@@ -51,34 +51,44 @@
       <nav id="menu" class="nav" aria-label="Navegação principal"><a href="/colecao">Produtos</a><a href="/#aromas">Coleções</a><a href="#rituais">Rituais</a><a href="/encontre-seu-aroma">Seu aroma</a><a href="/presentes">Concierge</a><a href="/sobre">A AMEVURI</a><a href="/journal">Journal</a><a href="/prive">Privé</a><a href="/acompanhar-pedido">Acompanhar pedido</a></nav>
     </header>
     <main id="conteudo">
-      <section class="abertura universo"><video id="universo13" aria-label="Uma casa em miniatura dentro de uma vela acesa, entre flores de cerejeira e madeira, ao pôr do sol no Rio." muted loop playsinline preload="none" poster="/assets/rituais/universo.webp"></video><button id="heroSwitch" aria-label="Animar a vela"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M7 5L19 12 7 19Z"></path></svg></button>
-<script>
-(()=>{
-const v=document.getElementById('universo13'),b=document.getElementById('heroSwitch'),pref=matchMedia('(prefers-reduced-motion: reduce)')
-let on=!pref.matches&&!navigator.connection?.saveData,visible=true
-v.muted=true
-v.poster='/assets/rituais/universo.webp'
-const movie='/assets/rituais/chama.mp4'
-function state(){
- b.setAttribute('aria-label',v.paused?'Animar a vela':'Pausar animação da vela')
- b.querySelector('path').setAttribute('d',v.paused?'M7 5L19 12 7 19Z':'M9 5V19M15 5V19')
-}
-function sync(){
- if(on&&visible&&!document.hidden){if(!v.hasAttribute('src'))v.src=movie;v.play().catch(state)}
- else v.pause()
-}
-v.onplay=v.onpause=state
-v.onerror=()=>{b.hidden=true;b.style.display='none';v.style.background='center / cover url('+v.poster+')'}
-b.onclick=()=>{on=v.paused;sync()}
-new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(v)
-document.addEventListener('visibilitychange',sync)
-pref.addEventListener('change',()=>{on=!pref.matches;sync()})
-sync()
-})()
-</script><div class="convite"><p class="linha">Perfumaria para o lar</p><h1>A porta se abre.<br>Pelo perfume, você<br><em>já sabe que chegou.</em></h1>
- <p class="desc">Escolha uma fragrância para a sua casa. Uma vela para acender ao anoitecer, um difusor para perfumar a sala ao longo do dia.</p>
+      <div id="historia-luz" data-etapa="0" data-aroma="luz">
+<section class="abertura universo" aria-label="Da chama ao perfume das quatro coleções">
+  <div class="quadro-luz" aria-hidden="true"><video id="universo13" aria-label="Uma casa em miniatura dentro de uma vela acesa, entre flores de cerejeira e madeira, ao pôr do sol no Rio." muted loop playsinline preload="none" poster="/assets/rituais/universo.webp"></video><div class="sombra-luz"></div><img class="cena-reserva" hidden alt=""><canvas id="fotograma" aria-hidden="true"></canvas></div>
+  <div class="letras-luz">
+    <div role="group" class="essencias" aria-label="Escolha a coleção da abertura">
+      <button type="button" data-essencia="raiz" aria-pressed="false">Raiz</button>
+      <button type="button" data-essencia="flor" aria-pressed="false">Flor</button>
+      <button type="button" data-essencia="pausa" aria-pressed="false">Pausa</button>
+      <button type="button" data-essencia="luz" aria-pressed="true">Luz</button>
+    </div>
+    <div class="aviso-olfativo" role="status" aria-live="polite"></div>
+    <div class="convite capitulo"><p class="linha">Perfumaria para o lar</p><h1>A porta se abre.<br>Pelo perfume, você<br><em>já sabe que chegou.</em></h1>
+ <p class="desc">Escolha uma coleção e descubra a paisagem que o perfume evoca.</p>
  <div class="escolhas"><a href="/colecao">Explorar produtos</a><a href="/encontre-seu-aroma">Encontrar meu aroma <span>↗</span></a></div></div>
- </section><details class="frete-local"><summary>Entrega gratuita a partir de R$ 70 em regiões de Niterói e da Zona Sul do Rio <span>+</span></summary><p>Em Niterói, atendemos o Centro, Icaraí e a Região Oceânica. No Rio de Janeiro, a Zona Sul. A gratuidade depende da confirmação do endereço.</p></details><section class="abertura vitrine" id="aromas"><div class="convite"><p class="linha">Coleções AMEVURI</p><h2>Quatro aromas.<br><em>Quatro formas de sentir.</em></h2>
+    <div class="convite capitulo citrus" aria-hidden="true" inert>
+      <p class="linha">Coleção AMEVURI</p>
+      <h2><span class="grafia" data-nome="LUZ">Luz</span><span class="acorde">Limão Siciliano &amp; Hortelã</span></h2>
+      <p class="desc">Na casca do limão, um raio de sol. Nas folhas de hortelã, o frescor de uma janela aberta.</p>
+      <div class="escolhas"><a href="/limao-siciliano-hortela">Conhecer Luz</a><a href="#cena-ritual">Ver o ritual <span>→</span></a></div>
+    </div>
+    <div id="cena-ritual" class="convite capitulo aguas" aria-hidden="true" inert>
+      <p class="linha">Difusor Luz · 100 ml · R$ 80,00</p>
+      <h2>O dia passa.<br><em>O perfume fica.</em></h2>
+      <p class="desc">Vareta por vareta, o frescor de Luz se espalha pela casa. E fica à sua espera na volta.</p>
+      <div class="escolhas"><a href="/limao-siciliano-hortela#ritual-6">Ver difusor Luz</a><a href="#rituais">Outros rituais <span>↓</span></a></div>
+    </div>
+  </div>
+  <div class="trilha-luz">
+    <div role="group" aria-label="Cenas da abertura" class="cortes">
+      <button type="button" aria-pressed="true">A chama</button>
+      <button type="button" aria-pressed="false">O aroma</button>
+      <button type="button" aria-pressed="false">O ritual</button>
+    </div>
+    <button type="button" id="heroSwitch" aria-label="Pausar animação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5V19M15 5V19"/></svg></button>
+    <a class="guia-luz" href="#aromas" aria-label="Pular para as coleções"><span><span class="ir-label">Ir às </span>coleções</span> <svg width="17" height="20" fill="none" viewBox="0 0 18 22" stroke="currentColor" aria-hidden="true"><path d="M9 1v18M2 12l7 7 7-7"/></svg></a>
+  </div>
+</section>
+</div><details class="frete-local"><summary>Entrega gratuita a partir de R$ 70 em regiões de Niterói e da Zona Sul do Rio <span>+</span></summary><p>Em Niterói, atendemos o Centro, Icaraí e a Região Oceânica. No Rio de Janeiro, a Zona Sul. A gratuidade depende da confirmação do endereço.</p></details><section class="abertura vitrine" id="aromas"><div class="convite"><p class="linha">Coleções AMEVURI</p><h2>Quatro aromas.<br><em>Quatro formas de sentir.</em></h2>
 <p class="desc aromas-abrem">Flor, Luz, Pausa e Raiz. Em cada coleção, um mesmo perfume ganha quatro interpretações.</p>
 <p class="desc aromas-sentir">A <strong>vela</strong> perfuma o entardecer à meia-luz. O <strong>difusor</strong> deixa o perfume à sua espera quando você abre a porta. O <strong>Home Parfum</strong> muda o ar num só gesto. E nos <strong>Wax Melts</strong>, o aroma se revela aos poucos, enquanto a cera derrete.</p>
 <details class="formatos-amevuri"><summary>Conhecer os formatos de cada coleção</summary>
@@ -87,7 +97,9 @@ sync()
 <div><dt>Difusor de varetas</dt><dd>100 ml, 150 ml e refil de 100 ml.</dd></div>
 <div><dt>Home Parfum</dt><dd>PET 250 ml, vidro 250 ml e refil de 100 ml.</dd></div>
 <div><dt>Wax Melts</dt><dd>Cera perfumada para derreter no aquecedor.</dd></div>
-</dl></details><div class="escolhas"><a href="/quatro-aromas">Comparar coleções ↗</a><a href="#rituais">Explorar rituais ↓</a></div></div><div class="mostruario" style="--tom:#e6efd9"><div class="palco">
+</dl></details><div class="escolhas"><a href="/quatro-aromas">Comparar coleções ↗</a><a href="#rituais">Explorar rituais ↓</a></div>
+<div class="descobrir-casa"><button type="button" data-cinema-filme aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8L16 12L10 16Z" fill="currentColor"/></svg>Quatro paisagens <span>Filme · 34 s</span></button>
+<a href="/kit-descoberta">Kit Descoberta <span>4 aromas · R$ 25,00</span> ↗</a></div></div><div class="mostruario" style="--tom:#e6efd9"><div class="palco">
  <div class="arco"></div><div class="nome-aroma" aria-live="polite"><a href="/green-tea"><span class="grafia" data-nome="PAUSA">Pausa</span><strong>Green Tea</strong></a></div>
  <div class="dupla"><a href="/green-tea#ritual-1"><img width="1254" height="1254" fetchpriority="high" src="/assets/colecoes/tela/vela-pausa.webp" alt="Vela de Green Tea de 100 g" loading="lazy"></a>
  <a href="/green-tea#ritual-6"><img width="1254" height="1254" fetchpriority="high" src="/assets/colecoes/tela/difusor-100ml-pausa.webp" alt="Difusor 100ml · Green Tea" loading="lazy"></a></div>
@@ -255,7 +267,12 @@ sync()
           </p>
           <a class="btn btn-primary" href="/encontre-seu-aroma">Encontrar meu aroma</a>
         </div>
-      </section></main><footer class="footer section-pad">
+      </section></main>
+<dialog id="filme-amevuri" aria-labelledby="nome-filme">
+<div><h2 id="nome-filme">Quatro paisagens</h2><button type="button" aria-label="Fechar filme" autofocus>Fechar <span aria-hidden="true">×</span></button></div>
+<video playsinline muted controls preload="none" aria-label="Quatro paisagens, filme sem áudio de 34 segundos" aria-describedby="sinopse"></video>
+<p id="sinopse">Da chama da vela à madeira de Raiz, às pétalas de Flor, ao verde de Pausa e ao reflexo dourado de Luz.</p>
+</dialog><footer class="footer section-pad">
       <div class="footer-brand">
         <img src="/assets/colecoes/tela/a3b9f287a37fbfdc.webp" alt="AMEVURI" width="180" height="180" loading="lazy" decoding="async" class="novo-logo">
         <p>Perfume, matéria e memória.</p>
@@ -269,7 +286,7 @@ sync()
         <a href="/politica-privacidade">Privacidade</a>
       </div>
       <div class="footer-meta">
-        <span>© 2026 AMEVURI</span>
+        <span>© 2027 AMEVURI</span>
         <span>Perfumaria para o lar · Brasil</span>
       </div>
     </footer>
@@ -282,5 +299,5 @@ sync()
     <script src="/commerce.js"></script>
     <script src="/collections-data.js"></script>
     <script src="/dados.js"></script><script src="/home-product-carousel.js"></script>
-  <script src="/vitrine.js"></script><script src="/rituais-uniao.js"></script></body>
+  <script src="/vitrine.js"></script><script src="/rituais-uniao.js"></script><script src="/cenas.js"></script><script src="/cinema.js"></script></body>
 </html>
