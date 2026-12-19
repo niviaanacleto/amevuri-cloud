@@ -545,11 +545,23 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
       status.textContent = message;
       status.className = `checkout-status ${type}`;
     };
-    const setShippingStatus = (message, type = "notice", html = false) => {
+    function addShippingHelp(box) {
+      if (!box) return;
+      const contact = document.createElement("a");
+      contact.href = "https://wa.me/5521971133616?text=" + encodeURIComponent(
+        "Olá, AMEVURI! Preciso de ajuda para consultar o frete da minha sacola.",
+      );
+      contact.target = "_blank";
+      contact.rel = "noopener noreferrer";
+      contact.className = "shipping-help";
+      contact.textContent = "Consultar a entrega pelo WhatsApp ↗";
+      box.append(document.createElement("br"), contact);
+    }
+    const setShippingStatus = (message, type = "notice", offerHelp = false) => {
       if (!shippingStatus) return;
-      if (html) shippingStatus.innerHTML = message;
-      else shippingStatus.textContent = message;
+      shippingStatus.textContent = message;
       shippingStatus.className = `shipping-status ${type}`;
+      if (offerHelp) addShippingHelp(shippingStatus);
     };
 
     const fetchJson = async (url, options = {}, timeoutMs = 15000) => {
@@ -609,17 +621,19 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
       updateTotal();
     };
 
-    const explainShippingError = (data, statusCode) => {
+    const explainShippingError = (data) => {
       if (data?.code === "INVALID_POSTAL_CODE")
         return ["Informe um CEP válido com 8 números.", "error"];
       if (data?.code === "SHIPPING_SERVICES_UNAVAILABLE")
         return [
-          "Não há modalidade de entrega disponível para este CEP. Fale conosco para consultar alternativas.",
+          "As transportadoras não ofereceram entrega para este CEP. Podemos consultar outras opções com você.",
           "notice",
+          true,
         ];
       return [
-        "Não foi possível calcular o frete agora. Tente novamente em instantes ou fale conosco.",
-        "error",
+        "A cotação das transportadoras está temporariamente indisponível. Tente novamente em instantes ou fale com a AMEVURI.",
+        "notice",
+        true,
       ];
     };
     let quoteVersion = 0;
@@ -662,7 +676,8 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
         }, 12000);
         if (version !== quoteVersion || String(postalInput.value).replace(/\D/g, "") !== cep) return;
         if (!checked.r.ok || !checked.data.ok) {
-          setShippingStatus(checked.data.error || "Não foi possível confirmar o CEP. Tente novamente.", "error");
+          setShippingStatus(checked.data.error || "Não foi possível confirmar o CEP. Tente novamente.", "error",
+            checked.data.code === "POSTAL_LOOKUP_UNAVAILABLE");
           return;
         }
         const verified = checked.data.address;
@@ -711,7 +726,7 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ postalCode: cep, items: cart }),
           },
-          20000,
+          32000,
         );
         if (
           version !== quoteVersion ||
@@ -719,26 +734,28 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
         )
           return;
         if (!r.ok || !data.ok) {
-          const [msg, type] = explainShippingError(data, r.status);
-          setShippingStatus(msg, type);
+          setShippingStatus(...explainShippingError(data));
           return;
         }
         if (!Array.isArray(data.quotes) || !data.quotes.length) {
-          setShippingStatus(
-            "Nenhuma modalidade de entrega está disponível para este CEP.",
-            "notice",
-          );
+          setShippingStatus(...explainShippingError({code: "SHIPPING_SERVICES_UNAVAILABLE"}));
           return;
         }
         setShippingStatus(
-          data.freeShippingEligible ? "Entrega gratuita aplicada à modalidade econômica para este CEP. Escolha a opção desejada." : `${data.quotes.length} ${data.quotes.length === 1 ? "opção encontrada" : "opções encontradas"}. Escolha a entrega desejada.`,
+          data.quotes[0].regionalDelivery
+            ? "Seu CEP tem entrega regional gratuita. A AMEVURI combinará o prazo com você."
+            : data.freeShippingEligible
+              ? "A entrega econômica é gratuita para este CEP. Escolha a opção desejada."
+              : `${data.quotes.length} ${data.quotes.length === 1 ? "opção encontrada" : "opções encontradas"}. Escolha a entrega desejada.`,
           "success",
+          data.quotes[0].regionalDelivery,
         );
         data.quotes.forEach((q, idx) => {
           const label = document.createElement("label");
           label.className = "shipping-option";
-          const deadline =
-            q.deliveryTime != null && Number.isFinite(Number(q.deliveryTime))
+          const deadline = q.regionalDelivery
+            ? "Prazo a combinar com a AMEVURI"
+            : q.deliveryTime != null && Number.isFinite(Number(q.deliveryTime))
               ? `até ${q.deliveryTime} dias úteis após a postagem`
               : "prazo informado pela transportadora";
           label.innerHTML = `<input type="radio" name="shipping" ${idx === 0 ? "checked" : ""}><span><strong>${escapeHtml(q.company)} · ${escapeHtml(q.service)}</strong><small>${deadline}</small></span><b>${q.freeShippingPromotion ? "Grátis" : money(q.price)}</b>`;
@@ -748,7 +765,7 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
               .forEach((el) => el.classList.remove("is-selected"));
             label.classList.add("is-selected");
             selectedShipping = q;
-            shippingValue.textContent = money(q.price);
+            shippingValue.textContent = q.freeShippingPromotion ? "Grátis" : money(q.price);
             updateTotal();
           };
           label.querySelector("input").addEventListener("change", choose);
@@ -756,15 +773,16 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
           if (idx === 0) choose();
         });
       } catch (e) {
+        if (version !== quoteVersion) return;
         if (e?.name === "AbortError")
           setShippingStatus(
-            "A consulta de frete excedeu o tempo de resposta. Tente novamente.",
-            "error",
+            "A consulta de frete demorou mais que o esperado. Tente novamente ou fale com a AMEVURI.",
+            "notice", true,
           );
         else
           setShippingStatus(
-            "Não foi possível alcançar o servidor de frete. Tente novamente em instantes.",
-            "error",
+            "Não conseguimos consultar o frete agora. Confira sua conexão ou fale com a AMEVURI.",
+            "notice", true,
           );
       } finally {
         quoteBtn.disabled = false;
@@ -845,12 +863,12 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
             setStatus(d.error || "Confira o endereço informado e calcule novamente o frete.", "error");
             resetShipping();
             cityInput?.focus();
-          } else if (d.code === "SHIPPING_NOT_AUTHORIZED")
-            setStatus(
-              "O frete está temporariamente indisponível. Tente novamente em instantes.",
-              "notice",
-            );
-          else
+          } else if (String(d.code || "").startsWith("SHIPPING_")) {
+            resetShipping();
+            setShippingStatus(...explainShippingError(d));
+            setStatus("Calcule novamente o frete antes de pagar ou consulte a equipe da AMEVURI.", "notice");
+            addShippingHelp(status);
+          } else
             setStatus(
               d.error || "Não foi possível iniciar o pagamento.",
               "error",

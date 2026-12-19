@@ -21,7 +21,8 @@ export async function saveState(store, state) {
   await store.putAuth(`oauth-state:${state}`, { state, createdAt: Date.now() });
 }
 export const consumeState = (store, state) => store.consumeOAuthState(state);
-export async function saveTokens(store, p) {
+export const REFRESH_WINDOW_MS = 24 * 60 * 60 * 1000;
+export async function saveTokens(store, p, replacing) {
   const expires = Number(p.expires_in || 2592000);
   const rec = {
     access_token: p.access_token,
@@ -31,8 +32,9 @@ export async function saveTokens(store, p) {
     expires_at: Date.now() + expires * 1000,
     updated_at: new Date().toISOString(),
   };
-  if (!rec.access_token || !rec.refresh_token)
+  if (!rec.access_token || !rec.refresh_token || !Number.isFinite(expires) || expires <= 0)
     throw new Error("O Melhor Envio não retornou os tokens esperados.");
+  if (replacing) return store.replaceMelhorEnvioTokens(replacing, rec);
   await store.putAuth("oauth-token", rec);
   return rec;
 }
@@ -94,14 +96,14 @@ export async function validToken(env, store, origin) {
     e.code = "MELHOR_ENVIO_NOT_AUTHORIZED";
     throw e;
   }
-  if (Date.now() >= Number(rec.expires_at || 0) - 86400000) {
+  if (Date.now() >= Number(rec.expires_at || 0) - REFRESH_WINDOW_MS) {
     rec = await store.refreshMelhorEnvio(origin);
   }
   return rec.access_token;
 }
-export async function api(env, store, origin, path, options = {}) {
-  const token = await validToken(env, store, origin);
-  const r = await providerFetch(`${base(env)}${path}`, {
+// Apenas consultas de frete, transportadoras e rastreio. Nunca repete a compra de etiquetas.
+export async function consult(env, store, origin, path, options = {}) {
+  const send = (token) => providerFetch(`${base(env)}${path}`, {
     ...options,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -111,6 +113,15 @@ export async function api(env, store, origin, path, options = {}) {
       ...(options.headers || {}),
     },
   });
+  const token = await validToken(env, store, origin);
+  const response = await send(token);
+  if (response.status !== 401 || env.MELHOR_ENVIO_TOKEN) return response;
+  await response.body?.cancel();
+  const refreshed = await store.refreshMelhorEnvio(origin, token);
+  return send(refreshed.access_token);
+}
+export async function api(env, store, origin, path, options = {}) {
+  const r = await consult(env, store, origin, path, options);
   const text = await r.text();
   let d = {};
   try {
@@ -149,17 +160,6 @@ export async function shippingQuote(env, store, origin, { postalCode, items }) {
     e.status = 503;
     throw e;
   }
-  let token;
-  try {
-    token = await validToken(env, store, origin);
-  } catch (c) {
-    const e = new Error(
-      "O Melhor Envio ainda precisa ser autorizado pela AMEVURI.",
-    );
-    e.code = "SHIPPING_NOT_AUTHORIZED";
-    e.status = 503;
-    throw e;
-  }
   const products = items.map((p) => ({
     id: p.id,
     width: Number(p.shipping.widthCm),
@@ -169,21 +169,23 @@ export async function shippingQuote(env, store, origin, { postalCode, items }) {
     insurance_value: Number(p.price.toFixed(2)),
     quantity: p.quantity,
   }));
-  const r = await providerFetch(`${base(env)}/api/v2/me/shipment/calculate`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      "User-Agent": userAgent(env),
-    },
-    body: JSON.stringify({
-      from: { postal_code: from },
-      to: { postal_code: destination },
-      products,
-      options: { receipt: false, own_hand: false },
-    }),
-  });
+  let r;
+  try {
+    r = await consult(env, store, origin, "/api/v2/me/shipment/calculate", {
+      method: "POST",
+      body: JSON.stringify({
+        from: { postal_code: from },
+        to: { postal_code: destination },
+        products,
+        options: { receipt: false, own_hand: false },
+      }),
+    });
+  } catch (cause) {
+    const e = new Error("A consulta às transportadoras está temporariamente indisponível.");
+    e.code = cause?.code === "PROVIDER_UNAVAILABLE" ? "SHIPPING_PROVIDER_UNREACHABLE" : "SHIPPING_NOT_AUTHORIZED";
+    e.status = 503;
+    throw e;
+  }
   const text = await r.text();
   let d = {};
   try {

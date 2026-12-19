@@ -66,6 +66,8 @@ export async function harness() {
         { status: state.emailFail ? 503 : 200 },
       );
     if (u.hostname.includes("melhorenvio.com.br")) {
+      if (u.pathname === "/oauth/token" && state.refreshFailure)
+        return Response.json({error: "invalid_grant"}, {status: state.refreshFailure});
       if (u.pathname === "/oauth/token")
         return Response.json({
           access_token: "new-token",
@@ -73,6 +75,10 @@ export async function harness() {
           expires_in: 2592000,
         });
       if (u.pathname.endsWith("/calculate")) {
+        if (state.carrierFailure === "network") throw new Error("network");
+        if (state.carrierFailure || (state.rejectOld && opt.headers.Authorization === "Bearer old"))
+          return Response.json({}, {status: state.carrierFailure || 401});
+        if (state.carrierRates) return Response.json(state.carrierRates);
         if (state.quoteDelay)
           await new Promise((r) => setTimeout(r, state.quoteDelay));
         return Response.json([

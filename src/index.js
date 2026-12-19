@@ -1,5 +1,5 @@
 import { validateCustomer } from "./lib/customer.js";
-import { providerFetch, safeHttpsUrl } from "./lib/provider-http.js";
+import { safeHttpsUrl } from "./lib/provider-http.js";
 import { AmevuriStore, storeStub } from "./store.js";
 import { CATALOG, catalogArray, validateItems } from "./lib/catalog.js";
 import { renderMerchantFeed, catalogMissingFromMerchant } from "./lib/merchant-feed.js";
@@ -16,7 +16,10 @@ import {
 } from "./providers/sumup.js";
 import * as ME from "./providers/melhor-envio.js";
 import { lookupPostalAddress, assertPostalAddressMatches } from "./lib/postal-address.js";
-import { applyRegionalFreeShipping } from "./lib/regional-free-shipping.js";
+import {
+  FREE_SHIPPING_MINIMUM, applyRegionalFreeShipping, checkFreeShippingDestination,
+  isFreeShippingNeighborhood,
+} from "./lib/regional-free-shipping.js";
 import {
   emailConfigured,
   notifyOrder,
@@ -287,6 +290,52 @@ async function readBody(req) {
     e.status = 400;
     throw e;
   }
+}
+
+const regionalId = "amevuri-regional";
+const outageCodes = new Set([
+  "SHIPPING_NOT_AUTHORIZED", "SHIPPING_TOKEN_INVALID", "SHIPPING_PERMISSION_DENIED",
+  "SHIPPING_PROVIDER_UNREACHABLE", "SHIPPING_PROVIDER_ERROR",
+]);
+
+// Mesma regra para a cotação e o pagamento. Só o servidor fornece o endereço verificado.
+async function shippingOptions(env, store, origin, postalCode, cart, verifiedAddress, selectedId) {
+  const cep = cleanDigits(postalCode);
+  const lookup = verifiedAddress
+    ? async () => ({
+        verified: Boolean(verifiedAddress.neighborhood),
+        eligible: verifiedAddress.postalCode === cep && isFreeShippingNeighborhood({
+          bairro: verifiedAddress.neighborhood, localidade: verifiedAddress.city, uf: verifiedAddress.state,
+        }),
+      })
+    : checkFreeShippingDestination;
+  const regional = {
+    postalCode: cep,
+    freeShippingEligible: true,
+    promotionVerification: "verified",
+    quotes: [{
+      id: regionalId, company: "AMEVURI", service: "Entrega regional",
+      price: 0, deliveryTime: null, freeShippingPromotion: true, regionalDelivery: true,
+    }],
+  };
+  const qualifies = async () => {
+    if (cart.subtotal < FREE_SHIPPING_MINIMUM) return false;
+    const check = await lookup(cep);
+    return check.verified && check.eligible;
+  };
+  // A entrega já oferecida continua válida após a recuperação da transportadora.
+  if (verifiedAddress && selectedId === regionalId && await qualifies()) return regional;
+  let result;
+  try {
+    result = await ME.shippingQuote(env, store, origin, {postalCode: cep, items: cart.items});
+  } catch (error) {
+    if (!outageCodes.has(error.code) || !(await qualifies())) throw error;
+    return regional;
+  }
+  const promotion = await applyRegionalFreeShipping({
+    postalCode: cep, subtotal: cart.subtotal, quotes: result.quotes, lookup,
+  });
+  return { ...result, ...promotion };
 }
 
 async function routeApi(req, env, ctx, path) {
@@ -676,34 +725,13 @@ async function routeApi(req, env, ctx, path) {
           authorized: false,
           code: "SHIPPING_NOT_CONFIGURED",
         });
-      let token;
       try {
-        token = await ME.validToken(env, store, origin);
-      } catch {
-        return json({
-          ok: true,
-          ready: false,
-          configured: true,
-          authorized: false,
-          code: "SHIPPING_NOT_AUTHORIZED",
-        });
-      }
-      try {
-        const r = await providerFetch(
-          `${ME.base(env)}/api/v2/me/shipment/companies`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/json",
-              "User-Agent": ME.userAgent(env),
-            },
-          },
-        );
+        const r = await ME.consult(env, store, origin, "/api/v2/me/shipment/companies");
         return json({
           ok: true,
           ready: r.ok,
           configured: true,
-          authorized: true,
+          authorized: r.status !== 401 && r.status !== 403,
           providerReachable: true,
           providerStatus: r.status,
           code:
@@ -713,14 +741,15 @@ async function routeApi(req, env, ctx, path) {
                 ? "SHIPPING_PERMISSION_DENIED"
                 : undefined,
         });
-      } catch {
+      } catch (error) {
+        const unreachable = error?.code === "PROVIDER_UNAVAILABLE";
         return json({
           ok: true,
           ready: false,
           configured: true,
-          authorized: true,
-          providerReachable: false,
-          code: "SHIPPING_PROVIDER_UNREACHABLE",
+          authorized: unreachable,
+          ...(unreachable ? {providerReachable: false} : {}),
+          code: unreachable ? "SHIPPING_PROVIDER_UNREACHABLE" : "SHIPPING_NOT_AUTHORIZED",
         });
       }
     }
@@ -735,14 +764,8 @@ async function routeApi(req, env, ctx, path) {
       if (req.method !== "POST")
         return json({ ok: false, error: "Método não permitido." }, 405);
       const body = await readBody(req);
-      const { items } = validateItems(body.items);
-      const result = await ME.shippingQuote(env, store, origin, {
-        postalCode: body.postalCode,
-        items,
-      });
-      const subtotal = validateItems(body.items).subtotal;
-      const promotional = await applyRegionalFreeShipping({ postalCode: result.postalCode, subtotal, quotes: result.quotes });
-      return json({ ok: true, ...result, ...promotional });
+      const result = await shippingOptions(env, store, origin, body.postalCode, validateItems(body.items));
+      return json({ ok: true, ...result });
     }
     if (path === "/api/create-checkout") {
       if (req.method !== "POST")
@@ -820,15 +843,9 @@ async function routeApi(req, env, ctx, path) {
           409,
         );
       }
-      const ship = await ME.shippingQuote(env, store, origin, {
-        postalCode: customer.postalCode,
-        items: validated.items,
-      });
-      const promotion = await applyRegionalFreeShipping({
-        postalCode: ship.postalCode,
-        subtotal: validated.subtotal,
-        quotes: ship.quotes,
-      });
+      const promotion = await shippingOptions(
+        env, store, origin, customer.postalCode, validated, verifiedAddress, selectedId,
+      );
       const authoritative = promotion.quotes.find((q) => q.id === selectedId);
       if (
         !authoritative ||
@@ -1100,8 +1117,23 @@ async function routeApi(req, env, ctx, path) {
       const payload = await ME.exchangeCode(env, code, origin);
       await ME.saveTokens(store, payload);
       return html(
-        '<main style="font-family:Arial;max-width:680px;margin:80px auto"><h1>AMEVURI</h1><h2>Integração autorizada</h2><p>O Melhor Envio está conectado à loja.</p><p><a href="/checkout">Ir ao checkout</a></p></main>',
+        `<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1">
+         <title>Conferência de frete | AMEVURI</title>
+         <style>
+           body{background:#f9f7f2;color:#103c32;font:16px/1.6 system-ui;margin:0}
+           main{max-width:660px;padding:7vh 6vw;margin:auto}small{letter-spacing:.22em}
+           h1{font:normal clamp(32px,6vw,51px)/1.1 Georgia,serif;margin:24px 0}
+           section{border-block:1px solid #b8b59d;margin:28px 0}
+           p{margin:1.2em 0}a{color:inherit;text-underline-offset:4px}
+         </style>
+         <main><small>AMEVURI</small><h1>Integração autorizada</h1>
+         <p>Conexão salva. Vamos conferir as cotações de um difusor de 100 ml, sem fazer pedidos ou cobranças.</p>
+         <section data-check-rates aria-live="polite"><p>Consultando as três regiões…</p></section>
+         <p><a href="/checkout">Ir ao checkout</a></p></main>
+         <script src="/verificar-frete.js"></script></html>`,
         200,
+        {"referrer-policy": "no-referrer", "x-robots-tag": "noindex, nofollow"},
       );
     }
     if (path === "/api/sumup/webhook") {
@@ -1316,5 +1348,11 @@ export default {
   },
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(hourly(env));
+    // O cron existente roda a cada 5 min. Verificar uma vez por hora mesmo sem pedidos.
+    if (!env.MELHOR_ENVIO_TOKEN && env.MELHOR_ENVIO_CLIENT_SECRET &&
+        new Date(controller.scheduledTime).getUTCMinutes() === 0) {
+      ctx.waitUntil(ME.validToken(env, storeStub(env), env.AMEVURI_SITE_URL)
+        .catch(() => console.warn("Melhor Envio: verificar autorização de frete")));
+    }
   },
 };

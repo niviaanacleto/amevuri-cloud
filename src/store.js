@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { CATALOG } from "./lib/catalog.js";
-import { refreshTokens, saveTokens } from "./providers/melhor-envio.js";
+import { REFRESH_WINDOW_MS, refreshTokens, saveTokens } from "./providers/melhor-envio.js";
 const seedInventory = () =>
   Object.fromEntries(Object.values(CATALOG).map((p) => [p.id, p.initialStock]));
 // Aplica a reposição uma única vez, na mesma transação que lê ou altera o saldo.
@@ -700,17 +700,42 @@ export class AmevuriStore extends DurableObject {
       );
     });
   }
-  async refreshMelhorEnvio(origin) {
+  async replaceMelhorEnvioTokens(previousRefresh, next) {
+    // Uma nova autorização da loja tem precedência sobre uma renovação em curso.
+    return this.ctx.storage.transaction(async (t) => {
+      const current = await t.get("auth:oauth-token");
+      if (current?.refresh_token !== previousRefresh) return current;
+      await t.put("auth:oauth-token", next);
+      return next;
+    });
+  }
+  async refreshMelhorEnvio(origin, rejectedToken = null) {
     if (!this.refreshPromise)
       this.refreshPromise = (async () => {
         const rec = await this.getAuth("oauth-token");
         if (!rec?.refresh_token)
           throw new Error("Melhor Envio sem autorização.");
-        if (Date.now() < rec.expires_at - 86400000) return rec;
-        return saveTokens(
-          this,
-          await refreshTokens(this.env, rec.refresh_token, origin),
-        );
+        if (rejectedToken && rejectedToken !== rec.access_token) return rec;
+        if (!rejectedToken && Date.now() < rec.expires_at - REFRESH_WINDOW_MS) return rec;
+        const usable = !rejectedToken && Date.now() < rec.expires_at - 60000;
+        if (rec.retry_after > Date.now()) {
+          if (usable) return rec;
+          throw new Error("Renovação de frete pendente.");
+        }
+        try {
+          const next = await refreshTokens(this.env, rec.refresh_token, origin);
+          return await saveTokens(this, next, rec.refresh_token);
+        } catch (error) {
+          // Não registrar corpo de resposta, credenciais ou dados de clientes.
+          const status = Number(error?.status) || 0;
+          console.warn("Melhor Envio: falha na renovação", status);
+          const next = await this.replaceMelhorEnvioTokens(rec.refresh_token, {
+            ...rec,
+            retry_after: Date.now() + ([400,401,403].includes(status) ? 3600000 : 60000),
+          });
+          if (next?.access_token && (usable || next.access_token !== rec.access_token)) return next;
+          throw new Error("Falha na renovação da autorização de frete.");
+        }
       })().finally(() => {
         this.refreshPromise = null;
       });
