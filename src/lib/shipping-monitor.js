@@ -3,10 +3,10 @@ import { REFRESH_WINDOW_MS } from "../providers/melhor-envio.js";
 import { activationReceipt, deliver } from "../providers/email.js";
 
 const cases = [
-  ["sp", "São Paulo · Bela Vista", "01310100", "difusor-luz-100", 80, false],
-  ["icarai", "Niterói · Icaraí", "24220000", "home-luz-250", 70, true],
-  ["copa", "Rio · Copacabana", "22041001", "difusor-luz-100", 80, true],
-  ["minimum", "Icaraí · abaixo do mínimo", "24220000", "kit-descoberta", 25, false],
+  ["sp", "São Paulo · Bela Vista", "01310100", "difusor-luz-100", 80],
+  ["icarai", "Niterói · Icaraí", "24220000", "home-luz-250", 70],
+  ["copa", "Rio · Copacabana", "22041001", "difusor-luz-100", 80],
+  ["minimum", "Icaraí · Kit Descoberta", "24220000", "kit-descoberta", 25],
 ];
 const hour = 3600000;
 const money = n => "R$ " + n.toFixed(2).replace(".", ",");
@@ -22,8 +22,8 @@ const titles = {
 const labels = Object.fromEntries(cases.map(([id, name]) => [id, name]));
 labels.auth = "Autorização do Melhor Envio";
 
-async function check([id, name, cep, sku, total, free], quote) {
-  const row = {id, name, cep, total, free, ok: false};
+async function check([id, name, cep, sku, total], quote) {
+  const row = {id, name, cep, total, ok: false};
   const fail = detail => ({ ...row, detail });
   try {
     const cart = validateItems([{id:sku, quantity:1}]);
@@ -31,21 +31,10 @@ async function check([id, name, cep, sku, total, free], quote) {
     const result = await quote(cep, cart);
     const rates = result.quotes;
     if (!rates?.length) return fail("Sem opções de entrega.");
-    if (rates.some(q => q.regionalDelivery))
-      return fail("Entrega regional de contingência disponível. Transportadora sem cotação.");
-    if (!rates.every(q => Number.isFinite(q.price) && q.price >= 0))
-      return fail("Valor de frete inválido.");
-    const zero = rates.filter(q => q.price === 0);
-    if (free) {
-      if (!result.freeShippingEligible || result.promotionVerification !== "verified" ||
-          zero.length !== 1 || !zero[0].freeShippingPromotion || !(zero[0].originalPrice > 0) ||
-          rates.some(q => q.price > 0 && q.price < zero[0].originalPrice))
-        return fail("A gratuidade da modalidade mais econômica não foi confirmada.");
-    } else if (result.freeShippingEligible || zero.length || rates.some(q => q.freeShippingPromotion)) {
-      return fail("Gratuidade indevida. Esta compra deveria pagar o frete.");
-    }
+    if (rates.some(q => !Number.isFinite(q.price) || q.price < 0.01 || q.regionalDelivery || q.freeShippingPromotion))
+      return fail("Frete sem cobrança ou valor inválido. Confira a seleção do checkout.");
     const cheapest = Math.min(...rates.map(q => q.price));
-    return { ...row, ok:true, detail: free ? "Grátis" : "A partir de " + money(cheapest) };
+    return { ...row, ok:true, detail:"A partir de " + money(cheapest) };
   } catch (e) {
     if (["SHIPPING_TOKEN_INVALID","SHIPPING_NOT_AUTHORIZED","SHIPPING_PERMISSION_DENIED"].includes(e.code))
       return fail("Acesso ao Melhor Envio não confirmado.");

@@ -4,7 +4,7 @@
   const slides = [...root.querySelectorAll("[data-campaign-slide]")];
   const dots = [...root.querySelectorAll("[data-campaign-index]")];
   const status = root.querySelector("[data-campaign-status]");
-  const names = ["Entrega gratuita", "Trio Presenteável"];
+  const names = ["Opções de entrega", "Trio Presenteável"];
   let current = location.hash === "#trio-presenteavel" ? 1 : 0;
   function show(index, moveFocus = false) {
     current = (index + slides.length) % slides.length;

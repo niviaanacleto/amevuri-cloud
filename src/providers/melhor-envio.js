@@ -242,7 +242,7 @@ export async function shippingQuote(env, store, origin, { postalCode, items }) {
           ? null
           : Number(s.custom_delivery_time ?? s.delivery_time),
     }))
-    .filter((q) => Number.isFinite(q.price) && q.price >= 0)
+    .filter((q) => Number.isFinite(q.price) && q.price >= 0.01)
     .sort((a, b) => a.price - b.price)
     .slice(0, 5);
   if (!quotes.length) {

@@ -25,7 +25,7 @@ const setup = async () => {
 };
 
 export function registerShippingTests(test) {
-  test("Frete monitorado apenas em produção, nas duas regiões e abaixo do mínimo", async () => {
+  test("Frete monitorado apenas em produção, com tarifas positivas para todos os destinos", async () => {
     const h = await setup();
     h.env.MELHOR_ENVIO_ENV = "sandbox";
     await h.tick(0);
@@ -65,7 +65,7 @@ export function registerShippingTests(test) {
     assert.equal(sendCalls(h).length,1);
     assert.equal((await h.store.freightSummary()).ok,true);
   });
-  test("Falha persistente agrega avisos, separa a contingência e informa cada recuperação", async () => {
+  test("Falha persistente agrega avisos, e informa cada recuperação", async () => {
     const h = await setup();
     await h.tick(0);
     h.state.carrierFailure = 503;
@@ -76,7 +76,7 @@ export function registerShippingTests(test) {
     await h.tick(120);
     assert.equal(sendCalls(h).length,2);
     assert.match(sendCalls(h)[1].body.subject,/Atenção/);
-    assert.match(sendCalls(h)[1].body.html,/contingência/);
+    assert.match(sendCalls(h)[1].body.html,/cotação/);
     h.state.carrierFailure = null;
     h.state.failedDestinations = ["01310100"];
     await h.tick(135);
@@ -142,19 +142,19 @@ export function registerShippingTests(test) {
     assert.equal(sendCalls(h)[0].headers["Idempotency-Key"],sendCalls(h)[1].headers["Idempotency-Key"]);
     assert.equal(h.state.calls.filter(c=>c.method==="GET" && c.url.includes("api.resend.com")).length,1);
   });
-  test("Valor zero indevido, falha de CEP e recuperação posterior são detectados",async()=>{
+  test("Valor zero indevido, falha em um destino e recuperação posterior são detectados",async()=>{
     const h = await setup();
     await h.tick(0);
     h.state.quotePrice=0;
     await h.tick(60);
     await h.tick(65);
     assert.equal((await h.store.freightSummary()).passed,0);
-    assert.match(sendCalls(h)[1].body.html,/Gratuidade indevida/);
+    assert.match(sendCalls(h)[1].body.html,/Nenhuma modalidade/);
     h.state.quotePrice=11;
-    h.state.postalCodes["22041001"]={erro:true};
+    h.state.failedDestinations=["22041001"];
     await h.tick(80);
     assert.equal((await h.store.freightSummary()).passed,3);
-    assert.match(sendCalls(h)[2].body.html,/gratuidade da modalidade/);
+    assert.match(sendCalls(h)[2].body.html,/Copacabana/);
   });
   test("Ativação sem entrega comprovada não aparece como entregue",async()=>{
     const h = await setup();

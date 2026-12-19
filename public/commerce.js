@@ -737,35 +737,30 @@ window.amevuriImagens={"kit-descoberta": "/assets/colecoes/tela/kit-descoberta-c
           setShippingStatus(...explainShippingError(data));
           return;
         }
-        if (!Array.isArray(data.quotes) || !data.quotes.length) {
+        const paid = Array.isArray(data.quotes) ? data.quotes.filter(q =>
+          Number.isFinite(q.price) && q.price >= 0.01 && !q.regionalDelivery && !q.freeShippingPromotion) : [];
+        if (!paid.length) {
           setShippingStatus(...explainShippingError({code: "SHIPPING_SERVICES_UNAVAILABLE"}));
           return;
         }
         setShippingStatus(
-          data.quotes[0].regionalDelivery
-            ? "Seu CEP tem entrega regional gratuita. A AMEVURI combinará o prazo com você."
-            : data.freeShippingEligible
-              ? "A entrega econômica é gratuita para este CEP. Escolha a opção desejada."
-              : `${data.quotes.length} ${data.quotes.length === 1 ? "opção encontrada" : "opções encontradas"}. Escolha a entrega desejada.`,
+          `${paid.length} ${paid.length === 1 ? "opção encontrada" : "opções encontradas"}. Escolha a entrega desejada.`,
           "success",
-          data.quotes[0].regionalDelivery,
         );
-        data.quotes.forEach((q, idx) => {
+        paid.forEach((q, idx) => {
           const label = document.createElement("label");
           label.className = "shipping-option";
-          const deadline = q.regionalDelivery
-            ? "Prazo a combinar com a AMEVURI"
-            : q.deliveryTime != null && Number.isFinite(Number(q.deliveryTime))
+          const deadline = q.deliveryTime != null && Number.isFinite(Number(q.deliveryTime))
               ? `até ${q.deliveryTime} dias úteis após a postagem`
               : "prazo informado pela transportadora";
-          label.innerHTML = `<input type="radio" name="shipping" ${idx === 0 ? "checked" : ""}><span><strong>${escapeHtml(q.company)} · ${escapeHtml(q.service)}</strong><small>${deadline}</small></span><b>${q.freeShippingPromotion ? "Grátis" : money(q.price)}</b>`;
+          label.innerHTML = `<input type="radio" name="shipping" ${idx === 0 ? "checked" : ""}><span><strong>${escapeHtml(q.company)} · ${escapeHtml(q.service)}</strong><small>${deadline}</small></span><b>${money(q.price)}</b>`;
           const choose = () => {
             quoteBox
               .querySelectorAll(".shipping-option")
               .forEach((el) => el.classList.remove("is-selected"));
             label.classList.add("is-selected");
             selectedShipping = q;
-            shippingValue.textContent = q.freeShippingPromotion ? "Grátis" : money(q.price);
+            shippingValue.textContent = money(q.price);
             updateTotal();
           };
           label.querySelector("input").addEventListener("change", choose);

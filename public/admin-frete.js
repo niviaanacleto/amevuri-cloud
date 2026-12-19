@@ -46,7 +46,7 @@
       for (const r of report.rows) {
         const condition = r.ok ? "Conferido" : report.pending.includes(r.id) ? "A confirmar" : "Atenção";
         card("results", r.name, condition + " · " + r.detail,
-          "CEP " + r.cep.slice(0,5) + "-" + r.cep.slice(5) + " · Sacola de R$ " + r.total + ",00 · Frete esperado " + (r.free ? "grátis" : "pago"), r.ok);
+          "CEP " + r.cep.slice(0,5) + "-" + r.cep.slice(5) + " · Sacola de R$ " + r.total + ",00 · Frete pago", r.ok);
       }
       card("results", "Melhor Envio", report.access.detail, "Validade da autorização", report.access.ok);
       byId("receipt").textContent = ({

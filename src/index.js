@@ -18,10 +18,6 @@ import * as ME from "./providers/melhor-envio.js";
 import { monitorShipping } from "./lib/shipping-monitor.js";
 import { lookupPostalAddress, assertPostalAddressMatches } from "./lib/postal-address.js";
 import {
-  FREE_SHIPPING_MINIMUM, applyRegionalFreeShipping, checkFreeShippingDestination,
-  isFreeShippingNeighborhood,
-} from "./lib/regional-free-shipping.js";
-import {
   emailConfigured,
   notifyOrder,
   notifyPriveAccessCode,
@@ -293,50 +289,9 @@ async function readBody(req) {
   }
 }
 
-const regionalId = "amevuri-regional";
-const outageCodes = new Set([
-  "SHIPPING_NOT_AUTHORIZED", "SHIPPING_TOKEN_INVALID", "SHIPPING_PERMISSION_DENIED",
-  "SHIPPING_PROVIDER_UNREACHABLE", "SHIPPING_PROVIDER_ERROR",
-]);
-
-// Mesma regra para a cotação e o pagamento. Só o servidor fornece o endereço verificado.
-async function shippingOptions(env, store, origin, postalCode, cart, verifiedAddress, selectedId) {
-  const cep = cleanDigits(postalCode);
-  const lookup = verifiedAddress
-    ? async () => ({
-        verified: Boolean(verifiedAddress.neighborhood),
-        eligible: verifiedAddress.postalCode === cep && isFreeShippingNeighborhood({
-          bairro: verifiedAddress.neighborhood, localidade: verifiedAddress.city, uf: verifiedAddress.state,
-        }),
-      })
-    : checkFreeShippingDestination;
-  const regional = {
-    postalCode: cep,
-    freeShippingEligible: true,
-    promotionVerification: "verified",
-    quotes: [{
-      id: regionalId, company: "AMEVURI", service: "Entrega regional",
-      price: 0, deliveryTime: null, freeShippingPromotion: true, regionalDelivery: true,
-    }],
-  };
-  const qualifies = async () => {
-    if (cart.subtotal < FREE_SHIPPING_MINIMUM) return false;
-    const check = await lookup(cep);
-    return check.verified && check.eligible;
-  };
-  // A entrega já oferecida continua válida após a recuperação da transportadora.
-  if (verifiedAddress && selectedId === regionalId && await qualifies()) return regional;
-  let result;
-  try {
-    result = await ME.shippingQuote(env, store, origin, {postalCode: cep, items: cart.items});
-  } catch (error) {
-    if (!outageCodes.has(error.code) || !(await qualifies())) throw error;
-    return regional;
-  }
-  const promotion = await applyRegionalFreeShipping({
-    postalCode: cep, subtotal: cart.subtotal, quotes: result.quotes, lookup,
-  });
-  return { ...result, ...promotion };
+// Todas as novas compras exigem cotação paga, inclusive durante indisponibilidades.
+function shippingOptions(env, store, origin, postalCode, cart) {
+  return ME.shippingQuote(env, store, origin, {postalCode, items:cart.items});
 }
 
 async function routeApi(req, env, ctx, path) {
@@ -354,7 +309,7 @@ async function routeApi(req, env, ctx, path) {
       return json({
         ok: true,
         service: "AMEVURI Cloudflare Worker",
-        release: "5.7.0",
+        release: "5.7.1",
         freightMonitor: await store.freightSummary().catch(() => null),
         status: "online",
         routing: "static-assets-native",
@@ -656,7 +611,7 @@ async function routeApi(req, env, ctx, path) {
       } catch {}
       return json({
         ok: true,
-        release: "5.7.0",
+        release: "5.7.1",
         platform: "Cloudflare Workers",
         routing: { cleanUrls: true, manualRedirects: false },
         shipping: {
@@ -797,6 +752,9 @@ async function routeApi(req, env, ctx, path) {
       const selectedId = String(body.shipping?.id || "");
       if (!selectedId)
         return json({ ok: false, error: "Selecione uma opção de frete." }, 400);
+      if (selectedId === "amevuri-regional" || !(money(body.shipping.price) > 0))
+        return json({ok:false, code:"SHIPPING_SELECTION_EXPIRED",
+          error:"O frete mudou. Calcule novamente e confira o total antes de pagar."}, 409);
       const requestId = String(body.requestId || "");
       if (
         !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
@@ -850,12 +808,12 @@ async function routeApi(req, env, ctx, path) {
           409,
         );
       }
-      const promotion = await shippingOptions(
-        env, store, origin, customer.postalCode, validated, verifiedAddress, selectedId,
+      const rates = await shippingOptions(
+        env, store, origin, customer.postalCode, validated,
       );
-      const authoritative = promotion.quotes.find((q) => q.id === selectedId);
+      const authoritative = rates.quotes.find((q) => q.id === selectedId);
       if (
-        !authoritative ||
+        !authoritative || !(money(authoritative.price) > 0) ||
         !Number.isFinite(Number(body.shipping.price)) ||
         money(body.shipping.price) !== money(authoritative.price)
       )
@@ -1138,7 +1096,7 @@ async function routeApi(req, env, ctx, path) {
          <p>Conexão salva. Vamos conferir as cotações de um difusor de 100 ml, sem fazer pedidos ou cobranças.</p>
          <section data-check-rates aria-live="polite"><p>Consultando as três regiões…</p></section>
          <p><a href="/checkout">Ir ao checkout</a></p></main>
-         <script src="/verificar-frete.js"></script></html>`,
+         <script src="/verificar-frete.js?v=191226"></script></html>`,
         200,
         {"referrer-policy": "no-referrer", "x-robots-tag": "noindex, nofollow"},
       );

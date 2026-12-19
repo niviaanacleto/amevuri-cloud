@@ -626,7 +626,6 @@ test("Miniaturas calculam frete com peso bruto e reservam estoque no checkout", 
   assert.equal((await h.store.getInventory())["mini-sakura-20"], 9);
 });
 const niteroi = {cep: "24220-000", bairro: "Icaraí", localidade: "Niterói", uf: "RJ"};
-const copa = {cep: "22041-001", bairro: "Copacabana", localidade: "Rio de Janeiro", uf: "RJ"};
 const spray = [{id: "home-luz-250", quantity: 1}];
 const sample = [{id: "kit-descoberta", quantity: 1}];
 const getQuote = (h, items = spray, postalCode = "24220000") =>
@@ -636,66 +635,53 @@ const localOrder = (items = spray) => ({
   customer: {...customer, city: "Niterói", state: "RJ", postalCode: "24220000", neighborhood: "Icaraí"},
   shipping: {id: "amevuri-regional", price: 0},
 });
-test("Frete pago fora da região e abaixo do mínimo, opção econômica grátis e expresso pago", async () => {
+test("Frete pago em qualquer região e valor de sacola, inclusive R$ 70 e R$ 140", async () => {
   const h = await harness();
   h.state.carrierRates = [{id:2, name:"SEDEX", price:26.8}, {id:1, name:"PAC", price:12.2}];
-  const outside = await getQuote(h, spray, "01001000");
-  assert.equal(outside.data.quotes[0].price, 12.2);
+  for (const postalCode of ["01001000","24220000","22041001"]) {
+    for (const items of [sample, spray, [{...spray[0],quantity:2}]]) {
+      const response = await getQuote(h,items,postalCode);
+      assert.equal(response.status,200);
+      assert.deepEqual(Array.from(response.data.quotes,q=>q.price),[12.2,26.8]);
+    }
+  }
   h.state.lookupAddress = niteroi;
-  assert.equal((await getQuote(h, sample)).data.quotes[0].price, 12.2);
-  const free = await getQuote(h);
-  assert.equal(free.data.quotes[0].price, 0);
-  assert.equal(free.data.quotes[0].originalPrice, 12.2);
-  assert.equal(free.data.quotes[1].price, 26.8);
   const p = localOrder();
   p.shipping = {id: "2", price: 26.8};
   assert.equal((await h.api("/api/create-checkout", p)).data.total, 96.8);
 });
-test("Contingência regional com CEP verificado, sem autorizar entrega paga a custo zero", async () => {
+test("Falha de cotação não oferece entrega sem cobrança", async () => {
   for (const fault of [401,403,500,"network",null]) {
     const h = await harness();
     h.state.lookupAddress = niteroi;
     if (!fault) delete h.env.MELHOR_ENVIO_TOKEN;
     else h.state.carrierFailure = fault;
-    const free = await getQuote(h);
-    assert.equal(free.status, 200);
-    assert.equal(free.data.quotes.length, 1);
-    assert.equal(free.data.quotes[0].id, "amevuri-regional");
-    assert.equal(free.data.quotes[0].price, 0);
-    assert.equal(free.data.quotes[0].deliveryTime, null);
-    assert.equal(free.data.freeShippingEligible, true);
-    assert.notEqual((await getQuote(h, sample)).status, 200);
-    h.state.lookupAddress = copa;
-    assert.equal((await getQuote(h, spray, "22041001")).data.quotes[0].regionalDelivery, true);
-    assert.notEqual((await getQuote(h, spray, "24220000")).status, 200);
-    h.state.lookupAddress = {...niteroi, bairro: ""};
-    assert.notEqual((await getQuote(h)).status, 200);
-    h.state.lookupAddress = {...niteroi, bairro: "Fora da área"};
-    assert.notEqual((await getQuote(h)).status, 200);
-    const denied = await h.api("/api/create-checkout", localOrder());
-    assert.notEqual(denied.status, 200);
-    assert.equal(h.state.checkouts.size, 0);
-    h.state.lookupAddress = niteroi;
-    assert.notEqual((await h.api("/api/create-checkout", localOrder(sample))).status, 200);
-    assert.equal(h.state.checkouts.size, 0);
-    const paid = await h.api("/api/create-checkout", localOrder());
-    assert.equal(paid.data.total, 70);
-    assert.equal((await h.store.getOrder(paid.data.orderId)).shipping.regionalDelivery, true);
+    for (const postalCode of ["24220000","22041001"]) {
+      const result = await getQuote(h,spray,postalCode);
+      assert.notEqual(result.status,200);
+      assert.equal(result.data.quotes,undefined);
+    }
+    const p = localOrder();
+    p.shipping = {id:"1",price:12.5};
+    assert.notEqual((await h.api("/api/create-checkout", p)).status,200);
+    assert.equal(h.state.checkouts.size,0);
   }
 });
-test("Desconto do refil aplicado antes do mínimo e CEP novamente conferido no pagamento", async () => {
-  const h = await harness();
-  h.state.lookupAddress = niteroi;
-  h.state.carrierFailure = 503;
-  const discounted = [{id:"refil-difusor-luz-100",quantity:1},{id:"kit-10-varetas-fibra-preta",quantity:2}];
-  assert.notEqual((await getQuote(h, discounted)).status, 200);
-  const free = await getQuote(h);
-  assert.equal(free.data.freeShippingEligible, true);
-  h.state.carrierFailure = null;
-  const p = localOrder();
-  p.shipping.price = 1;
-  assert.equal((await h.api("/api/create-checkout", p)).status, 409);
-  assert.equal((await h.api("/api/create-checkout", localOrder())).data.total, 70);
+test("Recusa frete antigo ou zerado e preserva o desconto do refil com varetas", async () => {
+  for (const items of [spray,[{id:"refil-difusor-luz-100",quantity:1},{id:"kit-10-varetas-fibra-preta",quantity:2}]]) {
+    const h = await harness();
+    h.state.lookupAddress = niteroi;
+    const p = localOrder(items);
+    for(const shipping of [p.shipping,{id:"amevuri-regional",price:12.5},{id:"1",price:0}]) {
+      const res=await h.api("/api/create-checkout",{...p,shipping});
+      assert.equal(res.status,409);
+      assert.equal(res.data.code,"SHIPPING_SELECTION_EXPIRED");
+      assert.equal(h.state.checkouts.size,0);
+    }
+    p.shipping={id:"1",price:12.5};
+    const result=await h.api("/api/create-checkout",p);
+    assert.equal(result.data.total,items===spray ? 82.5 : 77.5);
+  }
 });
 const setupRenewal = async (h, delta) => {
   delete h.env.MELHOR_ENVIO_TOKEN;
@@ -759,7 +745,7 @@ test("Renovação indisponível preserva o acesso ainda válido e limita novas t
   assert.equal((await getQuote(h, spray, "01001000")).data.code,"SHIPPING_NOT_AUTHORIZED");
   assert.equal((await h.api("/api/shipping-status")).data.ready,false);
   h.state.lookupAddress = niteroi;
-  assert.equal((await getQuote(h)).data.freeShippingEligible,true);
+  assert.equal((await getQuote(h)).data.code,"SHIPPING_NOT_AUTHORIZED");
   assert.equal(refreshCount(h),2);
 });
 registerShippingTests(test);
