@@ -106,7 +106,7 @@ function body(env, origin, o, type) {
       : "";
   return `<!doctype html><html><body style="margin:0;background:#f4efe7;color:#27332e;font-family:Arial,sans-serif"><table width="100%"><tr><td align="center" style="padding:32px 14px"><table width="100%" style="max-width:640px;background:#fbf8f2;border:1px solid #e3d9ca"><tr><td style="padding:34px 38px;text-align:center;border-bottom:1px solid #e8dfd3"><div style="font:500 21px Georgia,serif;letter-spacing:.22em;color:#173f33">AMEVURI</div><div style="margin-top:8px;font-size:10px;letter-spacing:.18em;color:#b68a43">PERFUME, MATÉRIA E MEMÓRIA.</div></td></tr><tr><td style="padding:38px"><div style="font-size:11px;letter-spacing:.15em;color:#b68a43">PEDIDO ${escapeHtml(o.id)}</div><h1 style="font:400 38px Georgia,serif;color:#173f33">${escapeHtml(title)}</h1><p style="line-height:1.75;color:#66716b">${escapeHtml(intro)}</p>${tracking}<table width="100%" style="border-collapse:collapse">${rows}</table><p style="margin-top:18px">Total: <strong>${money(o.total)}</strong></p><p style="text-align:center;margin-top:30px"><a href="${escapeHtml(track)}" style="display:inline-block;background:#173f33;color:white;text-decoration:none;padding:14px 22px">Acompanhar meu pedido</a></p><p style="font-size:12px;color:#7a827e">Fale conosco: <a href="https://wa.me/5521971133616">(21) 97113 3616</a>.</p></td></tr></table></td></tr></table></body></html>`;
 }
-async function deliver(env, store, key, entry) {
+export async function deliver(env, store, key, entry) {
   if (entry.state === "sent" || !(await store.claimNotification(key)))
     return { skipped: true };
   try {
@@ -117,6 +117,18 @@ async function deliver(env, store, key, entry) {
     await store.releaseNotificationClaim(key, error.message);
     throw error;
   }
+}
+// Consultar somente o recibo do teste de ativação, sem listar outras mensagens.
+export async function activationReceipt(env, providerId) {
+  const r = await providerFetch("https://api.resend.com/emails/" + encodeURIComponent(providerId), {
+    headers: { Authorization: "Bearer " + env.RESEND_API_KEY, Accept: "application/json" },
+  }, 5000);
+  if (r.status === 401 || r.status === 403) return "unavailable";
+  if (!r.ok) return "pending";
+  const { last_event } = await r.json();
+  if (["delivered", "opened", "clicked"].includes(last_event)) return "delivered";
+  if (["failed", "bounced", "suppressed", "complained", "canceled"].includes(last_event)) return "failed";
+  return "pending";
 }
 export async function notifyOrder(
   env,

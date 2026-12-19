@@ -15,6 +15,7 @@ import {
   deactivateCheckout,
 } from "./providers/sumup.js";
 import * as ME from "./providers/melhor-envio.js";
+import { monitorShipping } from "./lib/shipping-monitor.js";
 import { lookupPostalAddress, assertPostalAddressMatches } from "./lib/postal-address.js";
 import {
   FREE_SHIPPING_MINIMUM, applyRegionalFreeShipping, checkFreeShippingDestination,
@@ -344,11 +345,17 @@ async function routeApi(req, env, ctx, path) {
     safeHttpsUrl(env.AMEVURI_SITE_URL)?.replace(/\/$/, "") || originOf(req);
   const url = new URL(req.url);
   try {
+    if (path === "/api/admin-shipping-monitor") {
+      if (!authorized(req, env)) return json({ok:false}, 401);
+      if (req.method !== "GET") return json({ok:false}, 405);
+      return json({ok:true, report:await store.freightReport()});
+    }
     if (path === "/api/health")
       return json({
         ok: true,
         service: "AMEVURI Cloudflare Worker",
-        release: "5.6.0",
+        release: "5.7.0",
+        freightMonitor: await store.freightSummary().catch(() => null),
         status: "online",
         routing: "static-assets-native",
       });
@@ -649,7 +656,7 @@ async function routeApi(req, env, ctx, path) {
       } catch {}
       return json({
         ok: true,
-        release: "5.6.0",
+        release: "5.7.0",
         platform: "Cloudflare Workers",
         routing: { cleanUrls: true, manualRedirects: false },
         shipping: {
@@ -1348,6 +1355,12 @@ export default {
   },
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(hourly(env));
+    if (env.AMEVURI_FREIGHT_MONITOR === "production" && env.MELHOR_ENVIO_ENV === "production"
+        && env.AMEVURI_SITE_URL === "https://amevuri.com.br") {
+      const store = storeStub(env);
+      ctx.waitUntil(monitorShipping(env, store, controller.scheduledTime, (cep, cart) =>
+        shippingOptions(env, store, env.AMEVURI_SITE_URL, cep, cart)));
+    }
     // O cron existente roda a cada 5 min. Verificar uma vez por hora mesmo sem pedidos.
     if (!env.MELHOR_ENVIO_TOKEN && env.MELHOR_ENVIO_CLIENT_SECRET &&
         new Date(controller.scheduledTime).getUTCMinutes() === 0) {

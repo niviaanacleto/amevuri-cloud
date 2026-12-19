@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash, createHmac } from "node:crypto";
 import { harness, payload, cart, customer } from "./harness.mjs";
+import { registerShippingTests } from "./test-shipping-monitor.mjs";
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 test("Cadastro Privé valida consentimentos e evita duplicidade", async () => {
@@ -761,6 +762,7 @@ test("Renovação indisponível preserva o acesso ainda válido e limita novas t
   assert.equal((await getQuote(h)).data.freeShippingEligible,true);
   assert.equal(refreshCount(h),2);
 });
+registerShippingTests(test);
 let passed = 0;
 for (const { name, fn } of tests) {
   try {

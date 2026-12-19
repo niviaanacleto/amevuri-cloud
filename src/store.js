@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { CATALOG } from "./lib/catalog.js";
+import { activationKey, needsCheck, nextMonitor } from "./lib/shipping-monitor.js";
 import { REFRESH_WINDOW_MS, refreshTokens, saveTokens } from "./providers/melhor-envio.js";
 const seedInventory = () =>
   Object.fromEntries(Object.values(CATALOG).map((p) => [p.id, p.initialStock]));
@@ -740,6 +741,65 @@ export class AmevuriStore extends DurableObject {
         this.refreshPromise = null;
       });
     return this.refreshPromise;
+  }
+  async claimShippingCheck(tick) {
+    if (!Number.isFinite(tick)) return false;
+    return this.ctx.storage.transaction(async t => {
+      const last = await t.get("freight:last-claim");
+      if (last >= tick) return false;
+      const state = await t.get("freight:state");
+      if (!needsCheck(state, tick) && !(last > state.at)) return false;
+      await t.put("freight:last-claim", tick);
+      return true;
+    });
+  }
+  async finishShippingCheck(tick, rows) {
+    return this.ctx.storage.transaction(async t => {
+      const prior = await t.get("freight:state");
+      if (tick !== await t.get("freight:last-claim") || prior?.at >= tick) return null;
+      const {state, key, payload} = nextMonitor(prior, tick, rows, await t.get("auth:oauth-token"),
+        Boolean(this.env.MELHOR_ENVIO_TOKEN), Date.now());
+      const summary = {checkedAt:new Date(tick).toISOString(), checked:rows.length,
+        passed:rows.filter(row => row.ok).length, ok:!state.open.length && !state.pending.length};
+      await t.put("freight:state", state);
+      await t.put("freight:summary", summary);
+      if (!key) return null;
+      // Transação única para que nem uma reinicialização perca ou duplique o aviso.
+      const entry = {state:"pending", createdAt:now(), attempts:0, payload};
+      await t.put("notify:" + key, entry);
+      return {key, entry};
+    });
+  }
+  async activationToCheck() {
+    const saved = await this.ctx.storage.get("freight:receipt");
+    if (saved && (saved.result !== "pending" || saved.attempts >= 7)) return null;
+    const entry = await this.ctx.storage.get("notify:" + activationKey);
+    return entry?.state === "sent" ? entry.providerId : null;
+  }
+  async recordActivationReceipt(result) {
+    return this.ctx.storage.transaction(async t => {
+      const saved = await t.get("freight:receipt");
+      if (saved && saved.result !== "pending") return;
+      await t.put("freight:receipt", {result, attempts:(saved?.attempts || 0)+1});
+    });
+  }
+  async freightSummary() {
+    const summary = await this.ctx.storage.get("freight:summary");
+    if (!summary) return null;
+    const receipt = await this.ctx.storage.get("freight:receipt");
+    const entry = await this.ctx.storage.get("notify:" + activationKey);
+    const activation = ["delivered","failed"].includes(receipt?.result) ? receipt.result :
+      entry?.state === "sent" ? "accepted" : entry ? "queued" : "skipped";
+    return {...summary, activation};
+  }
+  async freightReport() {
+    const state = await this.ctx.storage.get("freight:state");
+    if (!state) return null;
+    const events = await Promise.all(state.events.map(async ({key,...event}) => {
+      const entry = await this.ctx.storage.get("notify:" + key);
+      return {...event, sentAt:entry?.sentAt || null};
+    }));
+    return {...state, events, summary:await this.freightSummary()};
   }
   async enqueueEmail(key, payload) {
     return this.ctx.storage.transaction(async (t) => {

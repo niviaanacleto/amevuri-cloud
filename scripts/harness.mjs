@@ -56,8 +56,12 @@ export async function harness() {
       body = typeof opt.body === "string" ? JSON.parse(opt.body) : opt.body;
     state.calls.push({ url: String(url), method, body, headers: opt.headers });
     if (u.hostname === "viacep.com.br") {
+      const byCep = state.postalCodes?.[u.pathname.split("/")[2]];
+      if (byCep) return Response.json(byCep);
       return Response.json(state.lookupAddress);
     }
+    if (u.hostname === "api.resend.com" && method === "GET")
+      return Response.json({last_event:state.deliveryEvent || "delivered"}, {status:state.receiptStatus || 200});
     if (u.hostname === "api.resend.com")
       return Response.json(
         state.emailFail
@@ -75,6 +79,8 @@ export async function harness() {
           expires_in: 2592000,
         });
       if (u.pathname.endsWith("/calculate")) {
+        if (state.failedDestinations?.includes(body.to.postal_code))
+          return Response.json({}, {status:503});
         if (state.carrierFailure === "network") throw new Error("network");
         if (state.carrierFailure || (state.rejectOld && opt.headers.Authorization === "Bearer old"))
           return Response.json({}, {status: state.carrierFailure || 401});
@@ -158,7 +164,7 @@ export async function harness() {
     TextDecoder,
     AbortSignal,
     crypto: webcrypto,
-    setTimeout,
+    setTimeout: (fn, ms, ...args) => setTimeout(fn, state.fastTimers ? 0 : ms, ...args),
     clearTimeout,
     fetch: mockFetch,
     btoa: (s) => Buffer.from(s, "binary").toString("base64"),

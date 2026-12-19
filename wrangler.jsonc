@@ -36,6 +36,7 @@
     ]
   },
   "vars": {
+    "AMEVURI_FREIGHT_MONITOR": "production",
     "MELHOR_ENVIO_CLIENT_ID": "29241",
     "MELHOR_ENVIO_ENV": "production",
     "AMEVURI_ORIGIN_CEP": "24358080",
