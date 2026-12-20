@@ -153,17 +153,55 @@ function update(now){
  if(position!==target)request();
  else lastTick=0;
 }
-function load(){
+// Some hosts return a full 200 even for a byte range. The browser can then
+// play the MP4 but cannot seek it. Reuse that response as a seekable Blob.
+let pending=null,filmUrl='',warmup=null;
+function stopWarmup(){
+ if(!warmup)return;
+ warmup.pause();warmup.removeAttribute('src');warmup.load();warmup.remove();warmup=null;
+}
+function showWarmup(){
+ if(!pending||!active()||mode!=='flame'||manualPause||warmup)return;
+ // The same opening frames, without re-encoding, while the full film loads.
+ warmup=document.createElement('video');
+ warmup.muted=true;warmup.playsInline=true;warmup.loop=true;
+ warmup.setAttribute('aria-hidden','true');
+ warmup.src=currentSrc.replace('/rolagem','/chama');
+ video.before(warmup);
+ warmup.play().catch(()=>{});
+}
+async function load(){
  const next='/assets/casa/rolagem'+(narrow.matches?'-celular':'')+'.mp4';
  if(currentSrc===next)return;
+ pending?.abort();stopWarmup();
+ const task=pending=new AbortController();
  currentSrc=next;loaded=false;
- video.muted=true;video.preload='auto';video.src=next;video.load();
+ ++action;
+ video.pause();video.removeAttribute('src');video.load();
+ if(filmUrl){URL.revokeObjectURL(filmUrl);filmUrl=''}
+ const timer=setTimeout(showWarmup,350);
+ try{
+  const response=await fetch(next,{headers:{Range:'bytes=0-1'},signal:task.signal});
+  if(response.status===200){
+   const file=await response.blob();
+   if(pending!==task)return;
+   if(file.size)filmUrl=URL.createObjectURL(file);
+  }else await response.body?.cancel();
+ }catch{
+  // Native video remains available if the probe or Blob API is unavailable.
+ }finally{clearTimeout(timer)}
+ if(pending!==task)return;
+ pending=null;
+ video.muted=true;video.preload='auto';video.src=filmUrl||next;video.load();
+ sync();
 }
 function sync(){
  const can=active(),run=can&&timed()&&!manualPause;
  video.autoplay=run;
  if(can&&(mode!=='still'||currentSrc))load();
  syncMusic();
+ if(!run||mode!=='flame')stopWarmup();
+ if(pending){buttons();return}
  if(!run){
   ++action;
   if(!video.paused)video.pause();
@@ -242,10 +280,13 @@ function queueMeasure(){if(!measureFrame)measureFrame=requestAnimationFrame(meas
 window.addEventListener('scroll',followScroll,{passive:true});
 window.addEventListener('resize',queueMeasure,{passive:true});
 video.addEventListener('loadedmetadata',()=>{
+ if(pending)return;
  loaded=true;
+ if(mode==='scrub')position=target;
  if(position>0)video.currentTime=position;
  if(!timed())request();
 });
+video.addEventListener('loadeddata',stopWarmup);
 video.addEventListener('playing',()=>{
  if(!active()||!timed()||manualPause){sync();return}
  blocked=false;buttons();request();
@@ -257,7 +298,12 @@ video.addEventListener('ended',()=>{
  mode='end';setFrame(end);align(end);sync();
 });
 video.addEventListener('error',()=>{
- if(!video.src)return;
+ if(pending||!video.src)return;
+ if(filmUrl){
+  URL.revokeObjectURL(filmUrl);filmUrl='';
+  loaded=false;video.src=currentSrc;video.load();sync();return;
+ }
+ stopWarmup();
  broken=true;video.hidden=true;bar.hidden=true;measure();paint(0);sync();
 });
 play.onclick=()=>{
@@ -338,7 +384,13 @@ window.addEventListener('pageshow',e=>{
  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type==='navigate')showHash();
  measure();sync()
 });
-window.addEventListener('pagehide',()=>{video.pause();music.pause();classic.pause()});
+window.addEventListener('pagehide',event=>{
+ stopWarmup();video.pause();music.pause();classic.pause();
+ if(!event.persisted){
+  pending?.abort();pending=null;
+  if(filmUrl)URL.revokeObjectURL(filmUrl);
+ }
+});
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(entries=>{
  const entry=entries[entries.length-1];
