@@ -1,14 +1,14 @@
-function criarAberturasColecoes(voltarAoFilme){
+(()=>{
 'use strict';
 const wrap=document.getElementById('historia-luz');
 if(!wrap)return;
 const one=s=>wrap.querySelector(s), all=s=>[...wrap.querySelectorAll(s)];
-const scene=one('.universo'), stageBox=one('.quadro-luz'), frame=one('#fotograma');
+const scene=one('.universo'), stageBox=one('.quadro-luz'), frame=one('#fotograma'), video=one('#universo13');
 const fallback=one('.cena-reserva'),toggle=one('#heroSwitch'),notice=one('.aviso-olfativo');
 const cards=all('.capitulo'),steps=all('.cortes button'),aromas=all('.essencias button');
 const pref=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width:599px), (max-width:760px) and (min-height:496px), (max-aspect-ratio:11/10)');
 const header=document.getElementById('topo'),bar=document.querySelector('.mobile-conversion');
-const film=document.getElementById('filme-amevuri');
+const film=document.getElementById('filme-amevuri'),movie=film.querySelector('video');
 const notes={
     luz:{nome:'Luz', capítulo:'O frescor', titulo:['Limão siciliano','& hortelã.'], texto:'Na casca do limão, um raio de sol. Nas folhas de hortelã, o frescor de uma janela aberta.',
       fim:['O dia passa.','O perfume fica.'], ritual:'Vareta por vareta, o frescor de Luz se espalha pela casa. E fica à sua espera na volta.'},
@@ -24,14 +24,16 @@ const product=k=>products.find(p=>p.tag===k.toUpperCase()&&p.number===6);
 const collection=k=>catalog.find(c=>c.id===k.toUpperCase());
 if(!aromas.every(b=>collection(b.dataset.essencia)&&product(b.dataset.essencia)))return;
 const price=p=>cart?.money?.(cart?.PRODUCTS?.[p.sku]?.price??p.price)??('R$ '+p.price.toFixed(2).replace('.',','));
+const kit=cart?.PRODUCTS?.['kit-descoberta'];
+if(kit)document.querySelector('.descobrir-casa a span').textContent='4 aromas · '+price({sku:kit.id,price:kit.price});
 const ctx=frame.getContext('2d'),canDraw=ctx&&typeof cenasAmevuri==='function';
 const makeCanvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const stops=[0,.447,1],limit=n=>Math.max(0,Math.min(n,1));
-const chapter=p=>p<.602?1:2;
+const chapter=p=>p<.18?0:p<.602?1:2;
 const smooth=(a,b,v)=>{const x=limit((v-a)/(b-a));return x*x*(3-2*x)};
 let current='luz',active=-1,progress=0,goal=0,lastFrame=0,clock=0,raf=0,lastMove=0;
 let top=0,travel=0,raw=0,startY=0,turn=0,view=true,force=false,manual=null,scrollStop=null;
-let mouse=0,pan=0,still=pref.matches||!!navigator.connection?.saveData;
+let mouse=0,pan=0,still=pref.matches||!!navigator.connection?.saveData,requestedPlay=false;
 let draw=null,previous=null,fade=0,opening=0,loading='',fallbackMode=!canDraw;
 let measuring=false;
 const pictures=new Map();
@@ -70,8 +72,7 @@ function selectShop(key){
 function point(i){
  if(active===i)return;
  active=i;wrap.dataset.etapa=i;wrap.classList.toggle('claro',i===1);
- cards.forEach((card,j)=>{const off=j+1!==i;card.inert=off;card.setAttribute('aria-hidden',String(off))});
- steps.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+ cards.forEach((card,j)=>{const off=j!==i;card.inert=off;card.setAttribute('aria-hidden',String(off));steps[j].setAttribute('aria-pressed',String(!off))});
  if(i>0)notice.textContent='Coleção '+notes[current].nome+' · '+(i===1?collection(current).name:'Difusor 100 ml');
 }
 function reserve(){
@@ -103,19 +104,31 @@ function choose(k){
  if(k!==current){
    current=k;renderTexts(k);prepare(k);
    notice.textContent='Coleção '+notes[k].nome+' · '+collection(k).name;
-   if(active>0&&!still)cards[active-1].animate?.([{opacity:.45,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:360,easing:'ease-out'})
+   if(active>0&&!still)cards[active].animate?.([{opacity:.45,translate:'0 4px'},{opacity:1,translate:'0 0'}],{duration:360,easing:'ease-out'})
  }
  selectShop(k);
- if(!travel)go(active);else request(true)
+ if(active===0)go(1);else if(!travel)go(active);else request(true)
 }
-function visible(){return !wrap.hidden&&view&&!document.hidden&&!film.open&&!document.body.classList.contains('cart-open')&&!document.body.classList.contains('menu-open')}
+function visible(){return view&&!document.hidden&&!film.open&&!document.body.classList.contains('cart-open')&&!document.body.classList.contains('menu-open')}
+function player(){
+ const play=visible()&&!still&&progress<.26;
+ if(play){
+  if(!video.hasAttribute('src'))video.src='/assets/rituais/chama.mp4';
+  if(video.paused&&!requestedPlay){
+   requestedPlay=true;
+   video.play().catch(err=>{
+    if(err.name==='NotAllowedError'&&visible()&&progress<.26){still=true;playIcon()}
+   }).finally(()=>requestedPlay=false)
+  }
+ }else if(!video.paused)video.pause()
+}
 function playIcon(){
  toggle.setAttribute('aria-label',still?'Animar a cena':'Pausar animação');
  toggle.setAttribute('title',toggle.getAttribute('aria-label'));
  toggle.querySelector('path').setAttribute('d',still?'M7 5L19 12 7 19Z':'M9 5V19M15 5V19')
 }
 function sync(){
- playIcon();
+ player();playIcon();
  if(!visible()){cancelAnimationFrame(raf);raf=0;lastFrame=0}
  else request(true)
 }
@@ -137,10 +150,11 @@ function reveal(){
 function paint(){
  const p=progress;
  point(chapter(p));
- const out=active===1?smooth(.49,.602,p):0;
- const arrival=active===1?smooth(.18,.27,p):smooth(.602,.7,p);
- const card=cards[active-1];card.style.opacity=still?'1':String(1-.78*Math.max(out,1-arrival));
+ const out=active===0?smooth(.055,.18,p):active===1?smooth(.49,.602,p):0;
+ const arrival=active===0?1:active===1?smooth(.18,.27,p):smooth(.602,.7,p);
+ const card=cards[active];card.style.opacity=still?'1':String(1-.78*Math.max(out,1-arrival));
  card.style.transform=still?'none':'translateY('+((1-arrival-out)*20)+'px)';
+ video.style.transform='scale('+(1+.20*smooth(0,.22,p))+')';
  if(!draw||fallbackMode)return;
  if(still||p<.76)opening=0;
  const phase=opening>clock?Math.min(p,.692+.308*smooth(0,1.35,clock+1.35-opening)):p;
@@ -153,31 +167,32 @@ function update(t){
  lastFrame=t;force=false;
  if(!still){clock+=dt;pan+=(mouse-pan)*Math.min(1,dt*6)}
  if(travel&&manual===null&&t-lastMove>160)goal=stops[chapter(raw)];
+ const was=progress<.26;
  const ready=!!draw&&!loading||fallbackMode;
  if(ready||goal===0){
   if(still||fallbackMode)progress=stops[chapter(goal)];
   else if(Math.abs(goal-progress)<.0008)progress=goal;
   else progress+=(goal-progress)*(1-Math.exp(-dt*(manual!==null?5.8:8.2)))
  }
+ if(was!==(progress<.26))player();
  try{paint()}catch{reserve();return}
- if(!still&&!fallbackMode&&ready)request()
+ // Once the candle is visible its own video is enough. Never repaint a hidden tab.
+ if(!still&&!fallbackMode&&(progress>.0001||previous||goal>0&&ready))request()
 }
 function observeScroll(){
- if(wrap.hidden||!travel)return;
+ if(!travel)return;
  const next=limit((scrollY-top)/travel);
  if(manual!==null){
    if(Math.abs(scrollY-startY)<2)return;
    manual=null;
  }
  if(Math.abs(next-raw)<.0001)return;
- if(next===0)return leave(false);
- raw=next;lastMove=performance.now();goal=Math.max(.27,raw);
+ raw=next;lastMove=performance.now();goal=raw;
  if(goal>0&&!draw)prepare(current);
  request();
  clearTimeout(scrollStop);scrollStop=setTimeout(()=>{if(manual===null&&travel){goal=stops[chapter(raw)];request(true)}},175)
 }
 function go(i){
- if(!i)return leave(true);
  if(i>0){prepareIfNeeded();selectShop(current)}
  goal=stops[i];manual=i;
  // Scrolling inside the pinned opening only changes the shot. No movement of the page content.
@@ -193,7 +208,6 @@ function go(i){
 function prepareIfNeeded(){if(!loading&&!draw)prepare(current)}
 function measure(){
  measuring=false;
- if(wrap.hidden)return;
  const h=header.offsetHeight,foot=bar?.offsetHeight||0;
  wrap.style.setProperty('--cab',h+'px');wrap.style.setProperty('--rodape',foot+'px');
  const zap=document.querySelector('.amevuri-whatsapp');
@@ -211,6 +225,10 @@ function measure(){
   const dpr=Math.min(devicePixelRatio||1,narrow.matches?2:1.5,1800/w,1180/ht);
   const ww=Math.max(1,Math.round(w*dpr)),hh=Math.max(1,Math.round(ht*dpr));
   if(ww!==frame.width||frame.height!==hh){frame.width=ww;frame.height=hh;previous=null}
+  if(narrow.matches){
+   const vw=Math.max(w,ht*1906/825);
+   video.style.objectPosition=limit((.7268*vw-.5*w)/Math.max(1,vw-w))*100+'% 15%';
+  }else video.style.objectPosition='';
  }
  if(before&&(travel!==before||Math.abs(oldTop-top)>2)&&scrollY>=oldTop-2&&scrollY<oldTop+before+2){
   goal=raw=progress=stops[Math.max(0,active)];
@@ -222,7 +240,8 @@ function measure(){
  request(true)
 }
 function queueMeasure(){if(!measuring){measuring=true;requestAnimationFrame(measure)}}
-wrap.classList.add('pronto');
+wrap.classList.add('pronto');renderTexts(current);point(0);
+video.muted=true;
 if(!canDraw)reserve();
 aromas.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.essencia)));
 steps.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
@@ -242,29 +261,38 @@ pref.addEventListener('change',()=>{still=pref.matches||!!navigator.connection?.
 document.addEventListener('visibilitychange',sync);
 window.addEventListener('scroll',observeScroll,{passive:true});
 window.addEventListener('resize',queueMeasure);
-window.addEventListener('pageshow',()=>{queueMeasure();sync()});
+// A seção pedida pelo visitante tem prioridade sobre o reenquadramento da abertura.
+function showSection(){
+ const hash=location.hash;
+ if(hash!=='#aromas'&&hash!=='#rituais')return;
+ requestAnimationFrame(()=>{
+  if(location.hash!==hash)return;
+  const target=document.getElementById(hash.slice(1));
+  if(!target)return;
+  target.scrollIntoView({behavior:'instant',block:'start'});
+ })
+}
+window.addEventListener('hashchange',showSection);
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const link=e.target.closest('a[href]');
+ if(link&&link.hash&&link.href===location.href)showSection()
+});
+window.addEventListener('pageshow',e=>{
+ queueMeasure();sync();
+ if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type==='navigate')showSection()
+});
+window.addEventListener('pagehide',()=>{video.pause();movie.pause()});
 const sizes=new ResizeObserver(queueMeasure);
 [scene,header,bar].filter(Boolean).forEach(el=>sizes.observe(el));
 new IntersectionObserver(([item])=>{view=item.isIntersecting;sync()}).observe(scene);
 new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
 document.fonts.ready.then(queueMeasure);
-film.addEventListener('close',sync);
-function leave(focus){
- clearTimeout(scrollStop);
- wrap.hidden=true;sync();
- ++turn;loading='';previous=null;opening=0;
- draw?.liberar();draw=null;
- voltarAoFilme(focus);
-}
-// Keep the original aroma and ritual stages independent of the home film.
-return function open(key,step){
- current=key;travel=0;manual=step;progress=goal=raw=stops[step];
- wrap.hidden=false;view=true;
- renderTexts(key);point(step);
- measure();
- ctx?.clearRect(0,0,frame.width,frame.height);
- go(step);sync();
- const button=aromas.find(b=>b.dataset.essencia===key);
- button.focus({preventScroll:true});
-};
-}
+document.querySelector('[data-cinema-filme]').addEventListener('click',()=>{
+ movie.src='/assets/rituais/quatro-paisagens.mp4';film.showModal();sync();movie.play().catch(()=>{})
+});
+film.querySelector('button').addEventListener('click',()=>film.close());
+film.addEventListener('click',e=>{if(e.target===film)film.close()});
+film.addEventListener('close',()=>{movie.pause();movie.removeAttribute('src');movie.load();sync()});
+measure();sync();
+})();
