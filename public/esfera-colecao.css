@@ -1,0 +1,54 @@
+/* O enquadramento é reservado antes de carregar as imagens da coleção. */
+.hero .esfera-colecao {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 570px);
+  aspect-ratio: 100 / 107;
+  margin-inline: auto;
+}
+.esfera-colecao canvas {
+  position: absolute;
+  inset: -2% auto auto -5%;
+  width: 110%;
+  height: 110%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse closest-side, #000 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 74%, transparent 100%);
+}
+/* O frasco e as notas continuam visíveis durante a carga ou sem canvas. */
+.hero .esfera-colecao img {
+  position: absolute;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+  background: transparent;
+}
+.hero .esfera-colecao .hero-art {
+  left: 10%;
+  top: 11.5%;
+  width: 80%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fffefa, 0 14px 32px -20px #81592a66;
+}
+.hero .esfera-colecao .esfera-frasco {
+  left: 17.5%;
+  top: 25%;
+  width: 65%;
+  transform: rotate(-4deg);
+  clip-path: polygon(8.7% 33%, 11% 31%, 31.2% 29.6%, 31.2% 15%, 35% 14%, 50% 13.4%, 65% 14%, 68.8% 15%, 68.8% 29.6%, 89% 31%, 91.2% 33%, 91.2% 81%, 89% 85%, 85% 87%, 72% 89%, 50% 90%, 28% 89%, 13% 87%, 9% 84%, 8.7% 81%);
+}
+.esfera-colecao .esfera-controle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #103e3166;
+  background: #fffdf860;
+  color: #103e31;
+}
+.esfera-controle:hover, .esfera-controle:focus-visible { background: #fffdf8 }
+@media print { .esfera-colecao .esfera-controle { display: none } }

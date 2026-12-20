@@ -36,6 +36,11 @@
    const name=p.name==='Vela aromática em vidro'?'Vela aromática':p.name;
    const qty=p.size.split(' · ')[0].replace('mL','ml');
    get('[data-carousel-family]').textContent=c.name+'  ·  '+c.scent;
+   const collectionLink=get('[data-colecao-inteira]');
+   if(collectionLink){
+    collectionLink.href=window.colecoesLocais.find(collection=>collection.id===tag).url;
+    collectionLink.textContent='Ver coleção '+c.name+' ↗';
+   }
    get('[data-carousel-name]').textContent=name;
    get('[data-carousel-size]').textContent=(sku.startsWith('difusor-')?[formatNames[m][k],c.note]:[qty,formatNames[m][k],c.note]).join('  ·  ');
    get('[data-carousel-price]').textContent=cart.money(p.price);
